@@ -20,7 +20,8 @@ def choice_dialogue(stdscr):
     c = 0  # last character read
     opc = 0  # current choice
 
-    while c != 10:  # Enter in ascii
+    # While enter has NOT been pressed (makes a choice)
+    while c != 10:
         stdscr.erase() # Empties the Terminal
         stdscr.addstr("What is your class?\n", curses.A_UNDERLINE) # Header Choice
         
@@ -46,6 +47,7 @@ def choice_dialogue(stdscr):
         if c == 27:
             exit()
 
+    # Print result of choice
     stdscr.addstr("\nYou chose {0}".format(options[opc]))
     stdscr.getch()
 
