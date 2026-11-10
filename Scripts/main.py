@@ -1,6 +1,6 @@
 # Librerias
-from _curses import window
 import curses
+from curses import window, wrapper, flushinp
 
 # Importat Clases
 from Classes.dialogue_class import Dialogue
@@ -14,46 +14,33 @@ curren_dial: Dialogue | None = None
 
 def regular_dialogue(stdscr: window) -> str | None:
     global attributes
+    global continuar
+    global curren_dial
+    
+    next_dial = curren_dial.next
     
     c = 0  # last character read
-    opc = 0  # current choice
 
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
         stdscr.erase() # Empties the Terminal
-        stdscr.addstr("What is your class?\n", curses.A_UNDERLINE) # Header Choice
+        stdscr.addstr(curren_dial.text + '\n', curses.A_UNDERLINE) # Header Choice
         
-        # Prints the options
-        for i in range(len(options)):
-            if i == opc:
-                attr = attributes['highlighted']
-            else:
-                attr = attributes['normal']
-            stdscr.addstr("   ", attr)
-            stdscr.addstr(options[i] + '\n', attr)
+        stdscr.addstr("Press Enter to Continue", attributes["highlighted"])
         c = stdscr.getch()
-
-        # Goes up the options
-        if c == curses.KEY_UP and opc > 0:
-            opc -= 1
-
-        # Goes down the options
-        elif c == curses.KEY_DOWN and opc < len(options) - 1:
-            opc += 1
+        flushinp()
 
         # Terminates program when pressed "esc"
         if c == 27:
             continuar = False
+            return
 
-    # Print result of choice
-    stdscr.addstr("\nYou chose {0}".format(options[opc]))
-    stdscr.getch()
+    return next_dial
     
 def choice_dialogue(stdscr: window) -> str | None:
     global attributes
     global continuar
-
-    print("Choice Dialogue")
+    global curren_dial
 
     if curren_dial is None:
         continuar = False
@@ -67,7 +54,8 @@ def choice_dialogue(stdscr: window) -> str | None:
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
         stdscr.erase() # Empties the Terminal
-        stdscr.addstr(f"{curren_dial.text}\n", curses.A_UNDERLINE) # Header Choice
+        stdscr.addstr(f"{curren_dial.name}\n")
+        stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
         
         # Prints the options
         for i in range(len(options)):
@@ -78,6 +66,7 @@ def choice_dialogue(stdscr: window) -> str | None:
             stdscr.addstr("   ", attr)
             stdscr.addstr(f"{options[i].text}" + '\n', attr)
         c = stdscr.getch()
+        flushinp()
 
         # Goes up the options
         if c == curses.KEY_UP and opc > 0:
@@ -90,6 +79,7 @@ def choice_dialogue(stdscr: window) -> str | None:
         # Terminates program when pressed "esc"
         if c == 27:
             continuar = False
+            return
 
     next_dial: str = str(options[opc].next)
 
@@ -99,11 +89,10 @@ def choice_dialogue(stdscr: window) -> str | None:
 def main(stdscr: window):
     global attributes
     global continuar
+    global curren_dial
 
-    # -- CARGAR DIALOGOS --
-    load_dialogue_file()
-
-    stdscr.erase() # Empties the Terminal
+    stdscr.clear()
+    continuar = True
     
     next_dial: str | None = "narrator.start"
     
@@ -123,19 +112,17 @@ def main(stdscr: window):
     while continuar:
         curren_dial = find_next_dialogue(next_dial)
         
-        # Obtener dialogo siguiente
-        if curren_dial == None:
-            print("Current Dialogue is None")
+        if curren_dial is None:
             continuar = False
-            exit(1)
-            
-        if curren_dial.choice != None:
+            return
+        
+        if curren_dial.choice is not None:
             next_dial = choice_dialogue(stdscr)
-            
-        elif curren_dial.next != None:
-            next_dial = regular_dialogue(stdscr)
-           
-if __name__ == "__main__":
-    curses.wrapper(main)
+        elif curren_dial.next is not None:
+            next_dial= regular_dialogue(stdscr)
 
-    print("Termina Código")
+if __name__ == "__main__":
+    # -- CARGAR DIALOGOS --
+    load_dialogue_file()
+    
+    wrapper(main)
