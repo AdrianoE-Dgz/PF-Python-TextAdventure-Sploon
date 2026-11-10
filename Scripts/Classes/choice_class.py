@@ -1,5 +1,5 @@
 class Choice:
-    def __init__(self,id, text,next):
-        self.id = id
-        self.text = text
-        self.next = next
+    def __init__(self,id: str, text: str, next: str):
+        self.id: str = id
+        self.text:str = text
+        self.next: str = next

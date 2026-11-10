@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 
 # Importat Clases
-from Scripts.Classes.dialogue_class import Dialogue
-from Scripts.Classes.choice_class import Choice
+from Classes.dialogue_class import Dialogue
+from Classes.choice_class import Choice
 
 # Archivo donde se encuentran todos los dialogos
 dialogueList: list[Dialogue] = []
@@ -31,6 +31,8 @@ def load_dialogue_file():
         
         elif "next" in text: 
             dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], None, text["next"]))
+
+    print("Dialogos Cargados")
 
 def find_next_dialogue(next: str):
     global dialogueList
