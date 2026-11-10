@@ -1,18 +1,21 @@
 [
     {
-        "id": "name.state",
+        "id": "narrator.start",
         "name": "Nombre de Personaje",
         "dialogue": "Frase que va a decir",
         "choice": [
             {
+                "id": "ID de opción",
                 "dialogue":"Frase que va a decir",
                 "next":"ID del siguiente dialogo"
             },
             {
+                "id": "ID de opción",
                 "dialogue":"Frase que va a decir",
                 "next":"ID del siguiente dialogo"
             },
             {
+                "id": "ID de opción",
                 "dialogue":"Frase que va a decir",
                 "next":"ID del siguiente dialogo"
             }

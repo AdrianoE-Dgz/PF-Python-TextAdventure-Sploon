@@ -1,28 +1,15 @@
 import json
 from pathlib import Path
-from typing import final, override
 
-class Dialogue:
-    def __init__(self,id,name,text,choice,next):  # pyright: ignore[reportUnknownParameterType, reportMissingParameterType]
-        self.id = id
-        self.name = name
-        self.text = text
-        self.choice = choice
-        self.next = next
-        
-    @override
-    def __str__(self):
-        return f"{self.id} - {self.name} - {self.text} - {self.choice} - {self.next}"
-    
-class Choice:
-    def __init__(self,text,next):
-        self.text = text
-        self.next = next
+# Importat Clases
+from Scripts.Classes.dialogue_class import Dialogue
+from Scripts.Classes.choice_class import Choice
 
-jsonFile: list[Dialogue] = []
+# Archivo donde se encuentran todos los dialogos
+dialogueList: list[Dialogue] = []
 
 def load_dialogue_file():
-    global jsonFile
+    global dialogueList
 
     # Obtiene la carpeta raíz del proyecto
     root: Path = Path(Path(__file__).parent).parent
@@ -36,27 +23,20 @@ def load_dialogue_file():
             vecChoices: list[Choice] = []
             
             # Transformar el vector Choice a otra cosa
-            for choice  in text["choice"]:
-                vecChoices.append(Choice(choice["dialogue"],choice["next"]))  # pyright: ignore[reportArgumentType]
+            for choice in text["choice"]:
+                vecChoices.append(Choice(choice["id"], choice["dialogue"],choice["next"]))  # pyright: ignore[reportArgumentType]
             
-            # Agregar los datos al archivo de jsonFile
-            jsonFile.append(Dialogue(text["id"], text["name"], text["dialogue"], vecChoices, None))   # pyright: ignore[reportUnknownMemberType]
+            # Agregar los datos al archivo de dialogueList
+            dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], vecChoices, None))   # pyright: ignore[reportUnknownMemberType]
         
         elif "next" in text: 
-            jsonFile.append(Dialogue(text["id"], text["name"], text["dialogue"], None, text["next"]))
-            
-    for variable in jsonFile:
-        print(variable)
+            dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], None, text["next"]))
 
 def find_next_dialogue(next: str):
-    global jsonFile
+    global dialogueList
     
-    for text in jsonFile:
+    for text in dialogueList:
         if text.id == next:
             return text
 
     return None
-    
-
-if __name__ == "__main__":
-    load_dialogue_file()
