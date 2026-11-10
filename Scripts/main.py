@@ -24,7 +24,8 @@ def regular_dialogue(stdscr: window) -> str | None:
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
         stdscr.erase() # Empties the Terminal
-        stdscr.addstr(curren_dial.text + '\n', curses.A_UNDERLINE) # Header Choice
+        stdscr.addstr(f"{curren_dial.name}\n")
+        stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
         
         stdscr.addstr("Press Enter to Continue", attributes["highlighted"])
         c = stdscr.getch()
