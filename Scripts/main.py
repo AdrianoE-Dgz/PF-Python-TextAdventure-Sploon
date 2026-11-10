@@ -10,7 +10,7 @@ from dialogue_handler import find_next_dialogue, load_dialogue_file
 # Variables Globales
 attributes: dict[str, int] = {}
 continuar: bool = True
-curren_dial: Dialogue | None = None
+current_dial: Dialogue | None = None
 t_width: int = 0
 t_height: int = 0
 
@@ -26,9 +26,9 @@ def set_character_attr(stdscr: window) -> None:
 
 # -- FUNCIONES PARA MOSTRAR DIALOGOS --
 def regular_dialogue(stdscr: window) -> str | None:
-    global attributes, continuar, curren_dial, t_height, t_width
+    global attributes, continuar, current_dial, t_height, t_width
     
-    next_dial = curren_dial.next
+    next_dial = current_dial.next
     
     # Texto de Continuar
     continue_text: str = "Presiona Enter para Continuar"
@@ -40,8 +40,8 @@ def regular_dialogue(stdscr: window) -> str | None:
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
         stdscr.erase() # Empties the Terminal
-        stdscr.addstr(f"{curren_dial.name}\n")
-        stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
+        stdscr.addstr(f"{current_dial.name}\n")
+        stdscr.addstr(f"{current_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
         
         stdscr.addstr(init_h,init_w,continue_text, attributes["highlighted"])
         c = stdscr.getch()
@@ -61,13 +61,13 @@ def regular_dialogue(stdscr: window) -> str | None:
     return next_dial
     
 def choice_dialogue(stdscr: window) -> str | None:
-    global attributes, continuar, curren_dial
+    global attributes, continuar, current_dial
 
-    if curren_dial is None:
+    if current_dial is None:
         continuar = False
         exit(1)
 
-    options: list[Choice] = curren_dial.choice  # pyright: ignore[reportAssignmentType]
+    options: list[Choice] = current_dial.choice  # pyright: ignore[reportAssignmentType]
 
     c = 0  # last character read
     opc = 0  # current choice
@@ -76,8 +76,8 @@ def choice_dialogue(stdscr: window) -> str | None:
     while c != 10:
         update_terminal(stdscr)
         stdscr.erase() # Empties the Terminal
-        stdscr.addstr(f"{curren_dial.name}\n")
-        stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
+        stdscr.addstr(f"{current_dial.name}\n")
+        stdscr.addstr(f"{current_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
         
         # Prints the options
         for i in range(len(options)):
@@ -112,7 +112,7 @@ def choice_dialogue(stdscr: window) -> str | None:
 
 # -- FUNCION PRINCIPAL DEL JUEGO --
 def main(stdscr: window):
-    global attributes, continuar, curren_dial
+    global attributes, continuar, current_dial
 
     get_terminal_size(stdscr)
     stdscr.clear()
@@ -134,16 +134,16 @@ def main(stdscr: window):
     
     # Aquí se ejecuta tal cual el juego
     while continuar:
-        curren_dial = find_next_dialogue(next_dial)
+        current_dial = find_next_dialogue(next_dial)
         
-        if curren_dial is None:
+        if current_dial is None:
             continuar = False
             return
         
-        if curren_dial.choice is not None:
+        if current_dial.choice is not None:
             next_dial = choice_dialogue(stdscr)
             
-        elif curren_dial.next is not None:
+        elif current_dial.next is not None:
             next_dial= regular_dialogue(stdscr)
 
 if __name__ == "__main__":
