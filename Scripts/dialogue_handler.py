@@ -32,7 +32,7 @@ def load_dialogue_file():
         elif "next" in text: 
             dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], None, text["next"]))
 
-def find_next_dialogue(next: str) -> Dialogue | None:
+def find_next_dialogue(next: str | None) -> Dialogue | None:
     global dialogueList
     
     for text in dialogueList:

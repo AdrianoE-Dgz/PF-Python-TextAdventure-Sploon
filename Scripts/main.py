@@ -8,16 +8,32 @@ from Classes.choice_class import Choice
 from dialogue_handler import find_next_dialogue, load_dialogue_file
 
 # Variables Globales
-attributes: dict[Any, Any] = {}  # pyright: ignore[reportUndefinedVariable]
+attributes: dict[str, int] = {}
 continuar: bool = True
 curren_dial: Dialogue | None = None
+t_width: int = 0
+t_height: int = 0
 
+# -- FUNCIONES DE COMPROBACIÓN Y OBTENCIÓN DE INFORMACIÓN --
+def get_terminal_size(stdscr: window) -> None:
+    global t_width, t_height
+    
+    t_height, t_width = stdscr.getmaxyx()
+
+def set_character_attr(stdscr: window) -> None:
+    # Aquí es para darle el estilo visual según el personaje qye está hablando
+    pass
+
+# -- FUNCIONES PARA MOSTRAR DIALOGOS --
 def regular_dialogue(stdscr: window) -> str | None:
-    global attributes
-    global continuar
-    global curren_dial
+    global attributes, continuar, curren_dial, t_height, t_width
     
     next_dial = curren_dial.next
+    
+    # Texto de Continuar
+    continue_text: str = "Presiona Enter para Continuar"
+    init_h: int = t_height - 2
+    init_w: int = t_width - len(continue_text)
     
     c = 0  # last character read
 
@@ -27,9 +43,15 @@ def regular_dialogue(stdscr: window) -> str | None:
         stdscr.addstr(f"{curren_dial.name}\n")
         stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
         
-        stdscr.addstr("Press Enter to Continue", attributes["highlighted"])
+        stdscr.addstr(init_h,init_w,continue_text, attributes["highlighted"])
         c = stdscr.getch()
         flushinp()
+        
+        if c == curses.KEY_RESIZE:
+            get_terminal_size(stdscr)
+            
+            init_h= t_height - 2
+            init_w= t_width - len(continue_text)
 
         # Terminates program when pressed "esc"
         if c == 27:
@@ -39,9 +61,7 @@ def regular_dialogue(stdscr: window) -> str | None:
     return next_dial
     
 def choice_dialogue(stdscr: window) -> str | None:
-    global attributes
-    global continuar
-    global curren_dial
+    global attributes, continuar, curren_dial
 
     if curren_dial is None:
         continuar = False
@@ -54,6 +74,7 @@ def choice_dialogue(stdscr: window) -> str | None:
 
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
+        update_terminal(stdscr)
         stdscr.erase() # Empties the Terminal
         stdscr.addstr(f"{curren_dial.name}\n")
         stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
@@ -76,6 +97,9 @@ def choice_dialogue(stdscr: window) -> str | None:
         # Goes down the options
         elif c == curses.KEY_DOWN and opc < len(options) - 1:
             opc += 1
+            
+        if c == curses.KEY_RESIZE:
+            get_terminal_size(stdscr)
 
         # Terminates program when pressed "esc"
         if c == 27:
@@ -88,10 +112,9 @@ def choice_dialogue(stdscr: window) -> str | None:
 
 # -- FUNCION PRINCIPAL DEL JUEGO --
 def main(stdscr: window):
-    global attributes
-    global continuar
-    global curren_dial
+    global attributes, continuar, curren_dial
 
+    get_terminal_size(stdscr)
     stdscr.clear()
     continuar = True
     
@@ -99,7 +122,7 @@ def main(stdscr: window):
     
     # -- PREPARACIÓN DE CURSES PARA APLICACIÓN --
     # Esconde el cursor
-    curses.curs_set(False);
+    _ = curses.curs_set(False);
 
     # Apariencia estandar
     curses.init_pair(1, curses.COLOR_WHITE, curses.COLOR_BLACK)
@@ -119,6 +142,7 @@ def main(stdscr: window):
         
         if curren_dial.choice is not None:
             next_dial = choice_dialogue(stdscr)
+            
         elif curren_dial.next is not None:
             next_dial= regular_dialogue(stdscr)
 
@@ -126,4 +150,5 @@ if __name__ == "__main__":
     # -- CARGAR DIALOGOS --
     load_dialogue_file()
     
+    # -- EJECUTAR CURSES TERMINAL --
     wrapper(main)
