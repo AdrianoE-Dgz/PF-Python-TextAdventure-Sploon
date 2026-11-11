@@ -27,7 +27,7 @@ def load_dialogue_file():
                 vecChoices.append(Choice(choice["id"], choice["dialogue"],choice["next"]))  # pyright: ignore[reportArgumentType]
             
             # Agregar los datos al archivo de dialogueList
-            dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], vecChoices, None))   # pyright: ignore[reportUnknownMemberType]
+            dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], vecChoices, None))
         
         elif "next" in text: 
             dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], None, text["next"]))

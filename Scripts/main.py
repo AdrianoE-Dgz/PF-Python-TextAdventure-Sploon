@@ -5,7 +5,7 @@ from curses import window, wrapper, flushinp
 # Importat Clases
 from Classes.dialogue_class import Dialogue
 from Classes.choice_class import Choice
-from dialogue_handler import find_next_dialogue, load_dialogue_file
+from .dialogue_handler import find_next_dialogue, load_dialogue_file
 
 # Variables Globales
 attributes: dict[str, int] = {}
@@ -28,7 +28,7 @@ def set_character_attr(stdscr: window) -> None:
 def regular_dialogue(stdscr: window) -> str | None:
     global attributes, continuar, current_dial, t_height, t_width
     
-    next_dial = current_dial.next
+    next_dial: str | None = current_dial.next
     
     # Texto de Continuar
     continue_text: str = "Presiona Enter para Continuar"
@@ -74,7 +74,6 @@ def choice_dialogue(stdscr: window) -> str | None:
 
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
-        update_terminal(stdscr)
         stdscr.erase() # Empties the Terminal
         stdscr.addstr(f"{current_dial.name}\n")
         stdscr.addstr(f"{current_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
