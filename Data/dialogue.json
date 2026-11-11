@@ -1,19 +1,42 @@
-{
-    "id": "name.state",
-    "name": "Nombre de Personaje",
-    "dialogue": "Frase que va a decir",
-    "choice": [
-        {
-            "dialogue":"Frase que va a decir",
-            "next":"ID del siguiente dialogo"
-        },
-        {
-            "dialogue":"Frase que va a decir",
-            "next":"ID del siguiente dialogo"
-        },
-        {
-            "dialogue":"Frase que va a decir",
-            "next":"ID del siguiente dialogo"
-        }
-    ]
-}
+[
+    {
+        "id": "narrator.start",
+        "name": "Nombre de Personaje",
+        "dialogue": "Frase que va a decir",
+        "choice": [
+            {
+                "id": "ID de opción",
+                "dialogue":"Opcion1",
+                "next":"opc.1"
+            },
+            {
+                "id": "ID de opción",
+                "dialogue":"Opcion2",
+                "next":"opc.2"
+            },
+            {
+                "id": "ID de opción",
+                "dialogue":"Opcion3",
+                "next":"opc.3"
+            }
+        ]
+    },
+    {
+        "id": "opc.1",
+        "name": "Nombre de Personaje",
+        "dialogue": "Elejiste Opcion 1",
+        "next": "Yes"
+    },
+    {
+        "id": "opc.2",
+        "name": "Nombre de Personaje",
+        "dialogue": "Elejiste Opcion 2",
+        "next": "Yes"
+    },
+    {
+        "id": "opc.3",
+        "name": "Nombre de Personaje",
+        "dialogue": "Elejiste Opcion 3",
+        "next": "Yes"
+    }
+]

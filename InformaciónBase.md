@@ -16,3 +16,5 @@ Donde se ejecuta el juego tal cual.
 ## Dialogue
 Es un json donde se guarda TODOS los dialogos que se tienen que realizar, dentro de él se vé un objeto de ejemplo con
 toda la información que tiene de cajón.
+
+**Nota:** Para activar de manera rápida el venv dentro de la terminal correr .\.venv\Scripts\activate

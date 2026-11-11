@@ -1,0 +1,42 @@
+import json
+from pathlib import Path
+
+# Importat Clases
+from Classes.dialogue_class import Dialogue
+from Classes.choice_class import Choice
+
+# Archivo donde se encuentran todos los dialogos
+dialogueList: list[Dialogue] = []
+
+def load_dialogue_file():
+    global dialogueList
+
+    # Obtiene la carpeta raíz del proyecto
+    root: Path = Path(Path(__file__).parent).parent
+    print(root)
+    
+    with open(f"{root}\\Data\\dialogue.json", "r") as file:
+        data: list[dict[str,str]] = json.load(file)
+    
+    for text in data:
+        if "choice" in text:
+            vecChoices: list[Choice] = []
+            
+            # Transformar el vector Choice a otra cosa
+            for choice in text["choice"]:
+                vecChoices.append(Choice(choice["id"], choice["dialogue"],choice["next"]))  # pyright: ignore[reportArgumentType]
+            
+            # Agregar los datos al archivo de dialogueList
+            dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], vecChoices, None))   # pyright: ignore[reportUnknownMemberType]
+        
+        elif "next" in text: 
+            dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], None, text["next"]))
+
+def find_next_dialogue(next: str) -> Dialogue | None:
+    global dialogueList
+    
+    for text in dialogueList:
+        if text.id == next:
+            return text
+
+    return None
