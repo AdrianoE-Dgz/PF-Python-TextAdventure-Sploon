@@ -1,7 +1,9 @@
 class Memoria:
     #Constructor
     def __init__(self):
+        #nombre del jugador
         self.nombre = ""
+        #lista de decisiones
         self.decisiones = []
 
     #Getter nombre
