@@ -5,7 +5,7 @@ from curses import window, wrapper, flushinp
 # Importat Clases
 from Classes.dialogue_class import Dialogue
 from Classes.choice_class import Choice
-from .dialogue_handler import find_next_dialogue, load_dialogue_file
+from dialogue_handler import find_next_dialogue, load_dialogue_file  # pyright: ignore[reportImplicitRelativeImport]
 
 # Variables Globales
 attributes: dict[str, int] = {}
@@ -69,8 +69,8 @@ def choice_dialogue(stdscr: window) -> str | None:
 
     options: list[Choice] = current_dial.choice  # pyright: ignore[reportAssignmentType]
 
-    c = 0  # last character read
-    opc = 0  # current choice
+    c: int = 0  # last character read
+    opc: int = 0  # current choice
 
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
