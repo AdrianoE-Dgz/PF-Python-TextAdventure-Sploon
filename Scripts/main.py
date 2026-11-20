@@ -1,16 +1,21 @@
 # Librerias
 import curses
 from curses import window, wrapper, flushinp
-
+#from typing import Any
 # Importat Clases
 from Classes.dialogue_class import Dialogue
 from Classes.choice_class import Choice
 from dialogue_handler import find_next_dialogue, load_dialogue_file
+from memory_handler import Memoria
 
 # Variables Globales
 attributes: dict[Any, Any] = {}  # pyright: ignore[reportUndefinedVariable]
 continuar: bool = True
 curren_dial: Dialogue | None = None
+#Objeto para guardar la memoria
+memoria = Memoria()
+#Opciones correctas para los puntos
+opcionesPuntos = [ "RES-3-2" ]
 
 def regular_dialogue(stdscr: window) -> str | None:
     global attributes
@@ -37,7 +42,7 @@ def regular_dialogue(stdscr: window) -> str | None:
             return
 
     return next_dial
-    
+  
 def choice_dialogue(stdscr: window) -> str | None:
     global attributes
     global continuar
@@ -48,24 +53,50 @@ def choice_dialogue(stdscr: window) -> str | None:
         exit(1)
 
     options: list[Choice] = curren_dial.choice  # pyright: ignore[reportAssignmentType]
+    options = filtrar_opciones_por_puntos(options)
+    #Si no hay ninguna opcion disponible por puntos
+    if not options: 
+        continuar = False
+        return None
 
+    #opciones disponibles en base a las respuestas anteriores
+    disponibles = [ comprobar_opcion(opcion) for opcion in options ]
+    # si no hay ninguna opcion disponible
+    if not any(disponibles):
+        continuar = False
+        return None
+    
     c = 0  # last character read
     opc = 0  # current choice
 
+    #Empieza en la primera opcion disponible
+    for i in range(len(disponibles)):
+        if disponibles[i]:
+            opc = i
+            break
+
     # While enter has NOT been pressed (makes a choice)
-    while c != 10:
+    #while c != 10:
+    while True:
         stdscr.erase() # Empties the Terminal
         stdscr.addstr(f"{curren_dial.name}\n")
         stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
         
         # Prints the options
         for i in range(len(options)):
-            if i == opc:
+            if not disponibles[i]:
+                attr = attributes["disabled"]
+            elif i == opc:
                 attr = attributes['highlighted']
             else:
                 attr = attributes['normal']
             stdscr.addstr("   ", attr)
-            stdscr.addstr(f"{options[i].text}" + '\n', attr)
+
+            #Agrega la etiqueta a las opciones bloqueadas
+            texto = options[i].text
+            if not disponibles[i]:
+                texto = texto + " [BLOQUEADA]"
+            stdscr.addstr(f"{texto}" + '\n', attr)
         c = stdscr.getch()
         flushinp()
 
@@ -82,15 +113,60 @@ def choice_dialogue(stdscr: window) -> str | None:
             continuar = False
             return
 
-    next_dial: str = str(options[opc].next)
+    #next_dial: str = str(options[opc].next)
+    #return next_dial
+        if c == 10:
+            #Solo permite elegir la opcion si esta disponible
+            if disponibles[opc]:
+                opcion_seleccionada = options[opc]
+                #Añade la decision a la memoria
+                memoria.agregar_decision(opcion_seleccionada.id)
+                #Si la opcion debe puntuar aumenta la puntuacion
+                if opcion_seleccionada.id in opcionesPuntos:
+                    memoria.aumentarPuntuacion()
 
-    return next_dial
+                return opcion_seleccionada.next
+            #Si no se selecciona una disponible, no pasa nada
+            continue
+
+# Comprueba que la opcion sea elegible en base a los requisitos y puntos
+def comprobar_opcion(opcion: Choice) -> bool:
+    if opcion.requirement is not None:
+        if not memoria.comprobar_decisiones(opcion.requirement):
+            return False
+
+    if opcion.puntuacionMinima is not None:
+        if memoria.get_puntuacion() < opcion.puntuacionMinima:
+            return False
+
+    return True
+
+# Obtiene las opciones que estan disponibles segun los puntos obtenidos
+def filtrar_opciones_por_puntos(opciones: list[Choice]) -> list[Choice]:
+    opciones_condicionadas = [opcion for opcion in opciones if opcion.puntuacionMinima is not None]
+    if not opciones_condicionadas:
+        return opciones
+
+    for opcion in opciones_condicionadas:
+        if memoria.get_puntuacion() >= opcion.puntuacionMinima:
+            return [opcion]
+
+    #opciones_disponibles = [ opcion for opcion in opciones_condicionadas if memoria.get_puntuacion() >= opcion.puntuacionMinima]
+    #if opciones_disponibles:
+    #    return opciones_disponibles
+
+    return [opcion for opcion in opciones if opcion.puntuacionMinima is None]
+  
 
 # -- FUNCION PRINCIPAL DEL JUEGO --
 def main(stdscr: window):
     global attributes
     global continuar
     global curren_dial
+    global memoria
+
+    #Reiniciar memoria
+    memoria = Memoria()
 
     stdscr.clear()
     continuar = True
@@ -108,9 +184,17 @@ def main(stdscr: window):
     # Apariencia cuando está seleccionado
     curses.init_pair(2, curses.COLOR_BLACK, curses.COLOR_WHITE)
     attributes['highlighted'] = curses.color_pair(2)
+
+    # Apariencia cuando no está disponible
+    curses.init_pair(3, curses.COLOR_RED, curses.COLOR_BLACK)
+    attributes["disabled"] = ( curses.color_pair(3) )
     
     # Aquí se ejecuta tal cual el juego
     while continuar:
+        if next_dial is None:
+            #Que pasa si no hay opciones posibles
+            break;
+        
         curren_dial = find_next_dialogue(next_dial)
         
         if curren_dial is None:

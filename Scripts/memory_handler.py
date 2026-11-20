@@ -5,6 +5,7 @@ class Memoria:
         self.nombre = ""
         #lista de decisiones
         self.decisiones = []
+        self.puntuacionVuelo = 0
 
     #Getter nombre
     def get_nombre(self):
@@ -13,6 +14,13 @@ class Memoria:
     #Setter nombre
     def set_nombre(self, nombre):
         self.nombre = nombre
+
+    #Getter puntuacion
+    def get_puntuacion(self):
+        return self.puntuacionVuelo
+    
+    def aumentarPuntuacion(self):
+        self.puntuacionVuelo = self.puntuacionVuelo + 1
 
     #Getter lista de decisiones
     def get_decisiones(self):
@@ -25,3 +33,6 @@ class Memoria:
     #Funcion para buscar si se realizo una decision (Si esta en la lista)
     def buscar_decision(self, decision):
         return decision in self.decisiones
+
+    def comprobar_decisiones(self, requisitos):
+        return all(self.buscar_decision(decision) for decision in requisitos )

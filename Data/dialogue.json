@@ -5,17 +5,17 @@
         "dialogue": "Frase que va a decir",
         "choice": [
             {
-                "id": "ID de opción",
+                "id": "RES-0-1",
                 "dialogue":"Opcion1",
                 "next":"opc.1"
             },
             {
-                "id": "ID de opción",
+                "id": "RES-0-2",
                 "dialogue":"Opcion2",
                 "next":"opc.2"
             },
             {
-                "id": "ID de opción",
+                "id": "RES-0-3",
                 "dialogue":"Opcion3",
                 "next":"opc.3"
             }
@@ -37,6 +37,54 @@
         "id": "opc.3",
         "name": "Nombre de Personaje",
         "dialogue": "Elejiste Opcion 3",
+        "choice": [
+            {
+                "id": "RES-3-1",
+                "dialogue":"Opcion1",
+                "next":"opc.4",
+                "requirement": ["RES-0-2"]
+            },
+            {
+                "id": "RES-3-2",
+                "dialogue":"Opcion2",
+                "next":"opc.4"
+            },
+            {
+                "id": "RES-3-3",
+                "dialogue":"Opcion3",
+                "next":"opc.4",
+                "requirement": ["RES-0-3"]
+            }
+        ]
+    },
+    {
+        "id": "opc.4",
+        "name": "Nombre de Personaje",
+        "dialogue": "Elejiste Opcion 4",
+        "choice": [
+            {
+                "id": "RES-4-1",
+                "dialogue":"Opcion1",
+                "next":"opc.5",
+                "puntuacionMinima": "1"
+            },
+            {
+                "id": "RES-4-2",
+                "dialogue":"Opcion2",
+                "next":"opc.6"
+            }
+        ]
+    },
+    {
+        "id": "opc.5",
+        "name": "Nombre de Personaje",
+        "dialogue": "Elejiste Opcion 5",
+        "next": "Yes"
+    },
+    {
+        "id": "opc.6",
+        "name": "Nombre de Personaje",
+        "dialogue": "Elejiste Opcion 6",
         "next": "Yes"
     }
 ]

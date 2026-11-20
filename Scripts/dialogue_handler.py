@@ -24,7 +24,7 @@ def load_dialogue_file():
             
             # Transformar el vector Choice a otra cosa
             for choice in text["choice"]:
-                vecChoices.append(Choice(choice["id"], choice["dialogue"],choice["next"]))  # pyright: ignore[reportArgumentType]
+                vecChoices.append(Choice(choice["id"], choice["dialogue"],choice["next"],choice.get("requirement"),int(choice["puntuacionMinima"]) if "puntuacionMinima" in choice else None))  # pyright: ignore[reportArgumentType]
             
             # Agregar los datos al archivo de dialogueList
             dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], vecChoices, None))   # pyright: ignore[reportUnknownMemberType]
