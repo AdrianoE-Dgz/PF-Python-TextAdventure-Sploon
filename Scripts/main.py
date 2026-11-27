@@ -74,6 +74,7 @@ def choice_dialogue(stdscr: window) -> str | None:
 
     options: list[Choice] = current_dial.choice  # pyright: ignore[reportAssignmentType]
     options = filtrar_opciones_por_puntos(options)
+    
     #Si no hay ninguna opcion disponible por puntos
     if not options: 
         continuar = False

@@ -19,18 +19,24 @@ def load_dialogue_file():
         data: list[dict[str,str]] = json.load(file)
     
     for text in data:
-        if "choice" in text:
-            vecChoices: list[Choice] = []
-            
-            # Transformar el vector Choice a otra cosa
-            for choice in text["choice"]:
-                vecChoices.append(Choice(choice["id"], choice["dialogue"],choice["next"],choice.get("requirement"),int(choice["puntuacionMinima"]) if "puntuacionMinima" in choice else None))  # pyright: ignore[reportArgumentType]
-            
-            # Agregar los datos al archivo de dialogueList
-            dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], vecChoices, None))
+        matcher: str = "choice"
         
-        elif "next" in text: 
-            dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], None, text["next"]))
+        if "next" in text:
+            matcher = "next"
+        
+        match matcher:
+            case "choice":
+                vecChoices: list[Choice] = []
+                
+                # Transformar el vector Choice a otra cosa
+                for choice in text["choice"]:
+                    vecChoices.append(Choice(choice["id"], choice["dialogue"],choice["next"],choice.get("requirement"),int(choice["puntuacionMinima"]) if "puntuacionMinima" in choice else None))  # pyright: ignore[reportArgumentType]
+                
+                # Agregar los datos al archivo de dialogueList
+                dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], vecChoices, None))
+        
+            case "next": 
+                dialogueList.append(Dialogue(text["id"], text["name"], text["dialogue"], None, text["next"]))
 
 def find_next_dialogue(next: str | None) -> Dialogue | None:
     global dialogueList
