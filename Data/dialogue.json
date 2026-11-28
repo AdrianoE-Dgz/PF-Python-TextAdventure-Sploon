@@ -6,7 +6,7 @@
         "choice": [
             {
                 "id": "RES-0-1",
-                "dialogue":"Opcion1",
+                "dialogue":"Opcion1 *nombreJugador*",
                 "next":"opc.1"
             },
             {
@@ -23,14 +23,14 @@
     },
     {
         "id": "opc.1",
-        "name": "Nombre de Personaje",
-        "dialogue": "Elejiste Opcion 1",
+        "name": "*nombreJugador*",
+        "dialogue": "Elejiste Opcion 1 *nombreJugador*",
         "next": "Yes"
     },
     {
         "id": "opc.2",
         "name": "Nombre de Personaje",
-        "dialogue": "Elejiste Opcion 2",
+        "dialogue": "Elejiste Opcion 2 *nombreJugador*",
         "next": "Yes"
     },
     {
@@ -60,7 +60,7 @@
     {
         "id": "opc.4",
         "name": "Nombre de Personaje",
-        "dialogue": "Elejiste Opcion 4",
+        "dialogue": "Elejiste Opcion 4 *nombreJugador*",
         "choice": [
             {
                 "id": "RES-4-1",
