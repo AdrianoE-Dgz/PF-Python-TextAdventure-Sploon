@@ -2,19 +2,28 @@ class Memoria:
     #Constructor
     def __init__(self):
         #nombre del jugador
-        self.nombre = ""
+        self.nombre: str = ""
+        self.robot: str = ""
         #lista de decisiones
         self.decisiones = []
-        self.puntuacionVuelo = 0
+        self.puntuacionVuelo: int = 0
 
     #Getter nombre
     def get_nombre(self):
         return self.nombre
 
     #Setter nombre
-    def set_nombre(self, nombre):
+    def set_nombre(self, nombre: str):
         self.nombre = nombre
 
+    # Getter robot
+    def get_robot(self) -> str:
+        return self.robot
+
+    # Setter robot
+    def set_robot(self, nombre: str):
+        self.robot = nombre
+    
     #Getter puntuacion
     def get_puntuacion(self):
         return self.puntuacionVuelo

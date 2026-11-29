@@ -27,8 +27,10 @@ def get_terminal_size(stdscr: window) -> None:
 
 def set_character_attr(stdscr: window) -> None:
     # Aquí es para darle el estilo visual según el personaje que está hablando
+    global memoria
 
-    hablador: str = current_dial.name
+    miembroSurimi = memoria.get_nombre()
+    hablador: str = current_dial.name.replace('*miembroSurimi*', miembroSurimi)
     pair_color: int = 0
 
     match hablador:
@@ -46,19 +48,21 @@ def set_character_attr(stdscr: window) -> None:
     attributes['talking'] = curses.color_pair(pair_color)
 
 def get_speaker(stdscr: window) -> None:
+    global memoria, t_width
+    
     set_character_attr(stdscr)
 
     nombre: str = memoria.get_nombre()
-    miembroSurimi: str = memoria.get_nombre()
+    miembroSurimi: str = memoria.get_robot()
      
     left_line: str = "-----"
     right_line: str = "-" * (t_width - len(current_dial.name.replace('*nombreJugador*', nombre)) - 2 - len(left_line))
 
     stdscr.addstr(0,0,left_line)
-    stdscr.addstr(0,len(left_line),f" {current_dial.name.replace('*nombreJugador*', nombre).encode('latin1').decode('utf8')} ", attributes["talking"])
-    stdscr.addstr(0,len(left_line) + len(current_dial.name.replace('*nombreJugador*', nombre)) + 2,right_line + '\n')
+    stdscr.addstr(0,len(left_line),f" {current_dial.name.replace('*nombreJugador*', nombre).replace('*miembroSurimi*', miembroSurimi).encode('latin1').decode('utf8')} ", attributes["talking"])
+    stdscr.addstr(0,len(left_line) + len(current_dial.name.replace('*nombreJugador*', nombre).replace('*miembroSurimi*', miembroSurimi)) + 2,right_line + '\n')
 
-    stdscr.addstr(2,0,f"{current_dial.text.replace('*nombreJugador*', nombre).replace('*miembroSurimi*', nombre).encode('latin1').decode('utf8')}\n\n", curses.A_UNDERLINE) # Header Choice
+    stdscr.addstr(2,0,f"{current_dial.text.replace('*nombreJugador*', nombre).replace('*miembroSurimi*', miembroSurimi).encode('latin1').decode('utf8')}\n\n", curses.A_UNDERLINE) # Header Choice
 
 # -- FUNCIONES PARA MOSTRAR DIALOGOS --
 def regular_dialogue(stdscr: window) -> str | None:
@@ -67,10 +71,10 @@ def regular_dialogue(stdscr: window) -> str | None:
     next_dial: str | None = current_dial.next
     
     # Texto de Continuar
-    continue_text: str = "Presiona Enter para Continuar"
+    continue_text: str = " Presiona Enter para Continuar "
 
     if next_dial == "Yes":
-        continue_text = "Fin"
+        continue_text = " Fin "
     
     init_h: int = t_height - 2
     init_w: int = t_width - len(continue_text)
@@ -157,6 +161,9 @@ def choice_dialogue(stdscr: window) -> str | None:
         c = stdscr.getch()
         flushinp()
 
+        if c == curses.KEY_RESIZE:
+            get_terminal_size(stdscr)
+
         # Goes up the options
         if c == curses.KEY_UP and opc > 0:
             opc -= 1
@@ -173,17 +180,19 @@ def choice_dialogue(stdscr: window) -> str | None:
             continuar = False
             return
 
-    #next_dial: str = str(options[opc].next)
-    #return next_dial
         if c == 10:
             #Solo permite elegir la opcion si esta disponible
             if disponibles[opc]:
                 opcion_seleccionada = options[opc]
                 #Añade la decision a la memoria
                 memoria.agregar_decision(opcion_seleccionada.id)
+
                 #Si la opcion debe puntuar aumenta la puntuacion
                 if opcion_seleccionada.id in opcionesPuntos:
                     memoria.aumentarPuntuacion()
+
+                if current_dial.id.endswith("-CHOICE"):
+                    memoria.set_robot(opcion_seleccionada.text)
 
                 return opcion_seleccionada.next
             #Si no se selecciona una disponible, no pasa nada

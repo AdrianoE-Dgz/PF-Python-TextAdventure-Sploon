@@ -1351,6 +1351,484 @@
         "id": "JEFE1-18",
         "name": "Megan",
         "dialogue": "Es precioso, aunque es demasiado grande y pesado para llevarlo con nosotros, quizá podríamos promocionarlo como experiencia y cobrar la entrada... Sea como sea, es momento de regresar a la base flotante.",
-        "next": "-----"
-    }
+        "next": "POST-JEFE1-1"
+    },
+    {
+        "id": "POST-JEFE1-1",
+        "name": "Narrador",
+        "dialogue": "Al retornar de la isla Rayan y Angie emocionados fueron a recibirlos.",
+        "next": "POST-JEFE1-2"
+    },
+    {
+        "id": "CROQ-1",
+        "name": "Narrador",
+        "dialogue": "Al llegar a esta nueva isla no esperabas sentir el golpe de calor que conllevaba, al ver a *miembroSurimi* te diste cuenta que no eras la única persona afectada.",
+        "choice": [
+            {
+                "id": "CROQ-1-1",
+                "dialogue":"Preguntar si *miembroSurimi* se encuentran bien",
+                "next":"CROQ-CHECK-1"
+            },
+            {
+                "id": "CROQ-1-2",
+                "dialogue":"Seguir adelante",
+                "next":"CROQ-2"
+            }
+        ]
+    },
+    {
+        "id": "CROQ-CHECK-1",
+        "name": "Narrador",
+        "dialogue": "*miembroSurimi* abre la compuerta del robot, asomandose permitiendote ver su condición actual.",
+        "choice": [
+            {
+                "id": "CROQ-CHECK-1-1",
+                "dialogue":"Continuar...",
+                "next":"CROQ-CHECK-ANGIE-1",
+                "requirement": ["CROQ-ANGIE"]
+            },
+            {
+                "id": "CROQ-CHECK-1-2",
+                "dialogue":"Continuar...",
+                "next":"CROQ-CHECK-MEGAN-1-A",
+                "requirement": ["CROQ-MEGAN"]
+            },
+            {
+                "id": "CROQ-CHECK-1-3",
+                "dialogue":"Continuar...",
+                "next":"CROQ-CHECK-RAYAN-1",
+                "requirement": ["CROQ-RAYAN"]
+            }
+        ]
+    },
+    {
+        "id": "CROQ-CHECK-CAMBIO-1",
+        "name": "Narrador",
+        "dialogue": "*miembroSurimi* te voltea a ver con un rostro atónito, antes de que si quiera puedas decir otra palabra empoezó a hablar.",
+        "choice": [
+            {
+                "id": "CROQ-CHECK-CAMBIO-1-1",
+                "dialogue":"Continuar...",
+                "next":"CROQ-CHECK-ANGIE-2",
+                "requirement": ["CROQ-ANGIE"]
+            },
+            {
+                "id": "CROQ-CHECK-CAMBIO-1-2",
+                "dialogue":"Continuar...",
+                "next":"CROQ-CHECK-MEGAN-2",
+                "requirement": ["CROQ-MEGAN"]
+            },
+            {
+                "id": "CROQ-CHECK-CAMBIO-1-3",
+                "dialogue":"Continuar...",
+                "next":"CROQ-CHECK-RAYAN-2",
+                "requirement": ["CROQ-RAYAN"]
+            }
+        ]
+    },
+    {
+        "id": "CROQ-CHECK-CAMBIO-2",
+        "name": "Narrador",
+        "dialogue": "Siguiendo la dirección a la que volteaba el robot te diste cuenta de los inmensos cráteres de vapor que se encontraban delante.",
+        "next": "CROQ-CHECK-CAMBIO-3"
+    },
+    {
+        "id": "CROQ-CHECK-CAMBIO-3",
+        "name": "*nombreJugador*",
+        "dialogue": "Ah...",
+        "next": "CROQ-CHECK-CAMBIO-4"
+    },
+    {
+        "id": "CROQ-CHECK-CAMBIO-4",
+        "name": "Narrador",
+        "dialogue": "Aunque tu propuesta pareció haber sido apreciada, no creo que en realidad *miembroSurimi* quiera cambiar contigo.",
+        "next": "CROQ-2"
+    },
+    {
+        "id": "CROQ-CHECK-WORD-1",
+        "name": "*nombreJugador*",
+        "dialogue": "Hemos llegado ya bastante lejos, no es nada con lo que no puedas manejar, ¿no?",
+        "choice": [
+            {
+                "id": "CROQ-CHECK-WORD-1-1",
+                "dialogue":"Continuar...",
+                "next":"CROQ-CHECK-ANGIE-3",
+                "requirement": ["CROQ-ANGIE"]
+            },
+            {
+                "id": "CROQ-CHECK-WORD-1-2",
+                "dialogue":"Continuar...",
+                "next":"CROQ-CHECK-MEGAN-3",
+                "requirement": ["CROQ-MEGAN"]
+            },
+            {
+                "id": "CROQ-CHECK-WORD-1-3",
+                "dialogue":"Continuar...",
+                "next":"CROQ-CHECK-RAYAN-3",
+                "requirement": ["CROQ-RAYAN"]
+            }
+        ]
+    },
+    {
+        "id": "CROQ-CHECK-WORD-2",
+        "name": "*nombreJugador*",
+        "dialogue": "Yo solo decía- Bueno, no importa.",
+        "next": "CROQ-2"
+    },
+    {
+        "id": "CROQ-CHECK-WORD-3",
+        "name": "*nombreJugador*",
+        "dialogue": "¡Esa es la actitud!",
+        "next": "CROQ-2"
+    },
+    {
+        "id": "CROQ-CHECK-BEBIDA-1",
+        "name": "Narrador",
+        "dialogue": "Recordaste que no te habías terminado la bebida en el barco, la pusiste en una cantimplora para poder llevartela, rápidamente la sacas de entre tu paquete de cosas y la extiendes hacia *miembroSurimi*.",
+        "next": "CROQ-CHECK-BEBIDA-2"
+    },
+    {
+        "id": "CROQ-CHECK-BEBIDA-2",
+        "name": "*nombreJugador*",
+        "dialogue": "Esto creo te pudiera ayudar.",
+        "next": "CROQ-CHECK-BEBIDA-3"
+    },
+    {
+        "id": "CROQ-CHECK-BEBIDA-3",
+        "name": "Narrador",
+        "dialogue": "*miembroSurimi* toma un sorbo de la cantimplora que traías, cuando sintió satisfacción, regresó dentro del robot.",
+        "next": "CROQ-2"
+    },
+    {
+        "id": "CROQ-CHECK-ANGIE-1",
+        "name": "Angie",
+        "dialogue": "No es nada que no pueda soportar!- Pero, eh, algo fresco no me vendría mal.",
+        "choice": [
+            {
+                "id": "CROQ-CHECK-2-1",
+                "dialogue":"Ofrecer cambiar lugar",
+                "next":"CROQ-CHECK-CAMBIO-1"
+            },
+            {
+                "id": "CROQ-CHECK-2-2",
+                "dialogue":"Palabras de animo",
+                "next":"CROQ-CHECK-WORD-1"
+            },
+            {
+                "id": "CROQ-CHECK-2-3",
+                "dialogue":"Ofrecer algo fresco",
+                "next":"CROQ-CHECK-BEBIDA-1",
+                "requirement": ["POST-JEFE1-MANTENER"]
+            }
+        ]
+    },
+    {
+        "id": "CROQ-CHECK-ANGIE-2",
+        "name": "Angie",
+        "dialogue": "JAJAJAJAJAJAJAJAJAJA- Ahem. No, no, simplemente no.",
+        "next": "CROQ-CHECK-CAMBIO-2"
+    },
+    {
+        "id": "CROQ-CHECK-ANGIE-3",
+        "name": "Angie",
+        "dialogue": "Ehhhhhhhh, ¿Acaso no es obvio?",
+        "next": "CROQ-CHECK-WORD-2"
+    },
+    {
+        "id": "CROQ-CHECK-MEGAN-1-A",
+        "name": "Narrador",
+        "dialogue": "Megan se encontraba rápidamente agitando su abanico.",
+        "next": "CROQ-CHECK-MEGAN-1-B"
+    },
+    {
+        "id": "CROQ-CHECK-MEGAN-1-B",
+        "name": "Megan",
+        "dialogue": "Agh! Este calor no le está haciendo bien a mi cutis.",
+        "choice": [
+            {
+                "id": "CROQ-CHECK-2-1",
+                "dialogue":"Ofrecer cambiar lugar",
+                "next":"CROQ-CHECK-CAMBIO-1"
+            },
+            {
+                "id": "CROQ-CHECK-2-2",
+                "dialogue":"Palabras de animo",
+                "next":"CROQ-CHECK-WORD-1"
+            },
+            {
+                "id": "CROQ-CHECK-2-3",
+                "dialogue":"Ofrecer algo fresco",
+                "next":"CROQ-CHECK-BEBIDA-1",
+                "requirement": ["POST-JEFE1-MANTENER"]
+            }
+        ]
+    },
+    {
+        "id": "CROQ-CHECK-MEGAN-2",
+        "name": "Megan",
+        "dialogue": "¡Ah hah hah! Aunque aprecio tu propuesta no voy a andar soportando eso.",
+        "next": "CROQ-CHECK-CAMBIO-2"
+    },
+    {
+        "id": "CROQ-CHECK-MEGAN-3",
+        "name": "Megan",
+        "dialogue": "Cariño, somos cazadores de tesoros profesionales, por supuesto puedo con esto.",
+        "next": "CROQ-CHECK-MEGAN-4"
+    },
+    {
+        "id": "CROQ-CHECK-MEGAN-4",
+        "name": "Narrador",
+        "dialogue": "Megan te observa con una mirada cari mezquina.",
+        "next": "CROQ-CHECK-WORD-2"
+    },
+    {
+        "id": "CROQ-CHECK-RAYAN-1",
+        "name": "Rayan",
+        "dialogue": "Ay... (Creo que me estor mareando dentro de este robot...)",
+        "choice": [
+            {
+                "id": "CROQ-CHECK-2-1",
+                "dialogue":"Ofrecer cambiar lugar",
+                "next":"CROQ-CHECK-CAMBIO-1"
+            },
+            {
+                "id": "CROQ-CHECK-2-2",
+                "dialogue":"Palabras de animo",
+                "next":"CROQ-CHECK-WORD-1"
+            },
+            {
+                "id": "CROQ-CHECK-2-3",
+                "dialogue":"Ofrecer algo fresco",
+                "next":"CROQ-CHECK-BEBIDA-1",
+                "requirement": ["POST-JEFE1-MANTENER"]
+            }
+        ]
+    },
+    {
+        "id": "CROQ-CHECK-RAYAN-2",
+        "name": "Rayan",
+        "dialogue": "Ay- (Bueno no es que no aprecie tu oferta, *nombreJugador*, pero-",
+        "next": "CROQ-CHECK-CAMBIO-2"
+    },
+    {
+        "id": "CROQ-CHECK-RAYAN-3",
+        "name": "Rayan",
+        "dialogue": "Ay! Ay Ay (Por supuesto! No hay nada que unidos no podamos hacer)",
+        "next": "CROQ-CHECK-WORD-3"
+    },
+    {
+        "id": "CROQ-2",
+        "name": "Narrador",
+        "dialogue": "Mientras analizabas tu alrededor surgió un mensaje del Robot, parce que ha encontrado un nuevo tesoro.",
+        "choice": [
+            {
+                "id": "CROQ-2-1",
+                "dialogue":"Continuar...",
+                "next":"CROQ-3-ANGIE",
+                "requirement": ["CROQ-ANGIE"]
+            },
+            {
+                "id": "CROQ-2-2",
+                "dialogue":"Continuar...",
+                "next":"CROQ-3-MEGAN",
+                "requirement": ["CROQ-MEGAN"]
+            },
+            {
+                "id": "CROQ-2-3",
+                "dialogue":"Continuar...",
+                "next":"CROQ-3-RAYAN",
+                "requirement": ["CROQ-RAYAN"]
+            }
+        ]
+    },
+    {
+        "id": "CROQ-3-ANGIE",
+        "name": "Angie",
+        "dialogue": "¡Eh mira! Apareció algo en el radar. ¡Porrrrrrrrrrrrrrrrrrrrrrr aquí!",
+        "next": "CROQ-4"
+    },
+    {
+        "id": "CROQ-3-MEGAN",
+        "name": "Megan",
+        "dialogue": "Oh ho, parece que hay un cofre cerca, hay que apresurarnos, ¡El tiempo es dinero después de todo!",
+        "next": "CROQ-4"
+    },
+    {
+        "id": "CROQ-3-RAYAN",
+        "name": "Rayan",
+        "dialogue": "¡Ay! (Una nueva señal! Dice que es por aquí.)",
+        "next": "CROQ-4"
+    },
+    {
+        "id": "CROQ-4",
+        "name": "Narrador",
+        "dialogue": "*miembroSurimi* empezó a dirigirse hacia la nueva señal sin pensarlo dos veces y tú te quedaste sin más opción que seguirlos. El camino resultó ser más arduo de lo que hubieran esperado pero por un milagro pudieron llegar al lugar de donde venía la señal.",
+        "next": "CROQ-5"
+    },
+    {
+        "id": "CROQ-5",
+        "name": "Grupo de Salmónidos",
+        "dialogue": "¡GYAH!",
+        "next": "CROQ-6"
+    },
+    {
+        "id": "CROQ-6",
+        "name": "Narrador",
+        "dialogue": "Parece que fue una emboscada.",
+        "choice": [
+            {
+                "id": "CROQ-6-1",
+                "dialogue":"Intentar correr por el tesoro",
+                "next":"CROQ-7"
+            },
+            {
+                "id": "CROQ-6-2",
+                "dialogue":"Distraer a los salmónidos",
+                "next":"CROQ-8"
+            }
+        ]
+    },
+    {
+        "id": "CROQ-7",
+        "name": "Narrador",
+        "dialogue": "Intentaste ignorar la gran cantidad de salmónidos que empezaron a rodearte a tí y a *miembroSurimi*. Pero incluso con tu lanzatintas no pudiste hacerte camino entre la marea de enemigos que aparecieron.",
+        "next": "Yes"
+    },
+    {
+        "id": "CROQ-8",
+        "name": "Narrador",
+        "dialogue": "Tomando uno de tus gadgets lo lanzaste lo más lejos de tu dirección posible, abriendo un pequeño pasadizo entre tu mismo y la oleada.",
+        "next": "CROQ-9"
+    },
+    {
+        "id": "CROQ-9",
+        "name": "*nombreJugador*",
+        "dialogue": "Sígueme.",
+        "next": "CROQ-10"
+    },
+    {
+        "id": "CROQ-10",
+        "name": "Narrador",
+        "dialogue": "Tú junto con *miembroSurimi* tomaron esta ruta intentando rodear a los salmónidos, pudiendo tomar una posición más alta, *miembroSurimi* inicialmente te observó con una cara de confusión pero al ver la forma en la que estabas viendo a los salmónidos parece haber entendido tu plan.",
+        "next": "CROQ-11"
+    },
+    {
+        "id": "CROQ-11",
+        "name": "*nombreJugador*",
+        "dialogue": "Tenemos que intentar alejarlos de ahí, pero el problema es con qué hm.",
+        "choice": [
+            {
+                "id": "CROQ-11-1",
+                "dialogue":"Utilizar tu entorno",
+                "next":"CROQ-12"
+            }
+            {
+                "id": "CROQ-11-2",
+                "dialogue":"Ataque especial con el Robot",
+                "next":"CROQ-16"
+            }
+        ]
+    },
+    {
+        "id": "CROQ-12",
+        "name": "Narrador",
+        "dialogue": "Observando tus alrededores viste como había una gran piedra que perfectamente pudieras utilizar para intentar eliminar a la oleada. Con ayuda del Robot la empujaron por la esquina, limpiando el lugar de salmónidos pero...",
+        "next": "CROQ-13"
+    },
+    {
+        "id": "CROQ-13",
+        "name": "*miembroSurimi*",
+        "dialogue": "¡EL TESORO!",
+        "next": "CROQ-14"
+    },
+    {
+        "id": "CROQ-14",
+        "name": "Narrador",
+        "dialogue": "No habían contemplado que, lo más probable, es que la roca también iba a terminar aplastando el cofre que querían recolectar.",
+        "next": "CROQ-15"
+    },
+    {
+        "id": "CROQ-15",
+        "name": "*nombreJugador*",
+        "dialogue": "Oops...",
+        "next": "CROQ-FAIL-1"
+    },
+    {
+        "id": "CROQ-16",
+        "name": "*nombreJugador*",
+        "dialogue": "¿Cómo está el tanque del robot?",
+        "next": "CROQ-17"
+    },
+    {
+        "id": "CROQ-17",
+        "name": "*miembroSurimi*",
+        "dialogue": "A tope.",
+        "next": "CROQ-18"
+    },
+    {
+        "id": "CROQ-18",
+        "name": "Narrador",
+        "dialogue": "Con esta confirmación tuviste la gran idea de utilizar parte de la energía del tanque para poder liberar el espacio de los salmónidos, convenciendo un poco a *miembroSurimi* pusieron el plan en marcha.",
+        "next": "CROQ-19"
+    },
+    {
+        "id": "CROQ-19",
+        "name": "Narrador",
+        "dialogue": "Tinta terminó cubriendo todo el lugar y cuando por fin ya no había salmónidos en el area fueron capaces de poder recuperar lo que se encontraba dentro del cofre. Con este éxito retornaron a la base.",
+        "next": "CROQ-SUCCESS-1"
+    },
+    {
+        "id": "CROQ-FAIL-1",
+        "name": "Narrador",
+        "dialogue": "Al retornar a la base los miembros del Clan Surimi no se veían con los mejores ánimos.",
+        "next": "CROQ-FAIL-2"
+    },
+    {
+        "id": "CROQ-FAIL-2",
+        "name": "Angie",
+        "dialogue": "¡Agh! ¡¿Cómo es posible que perdieramos el tesoro en el último momento?!.",
+        "next": "CROQ-FAIL-3"
+    },
+    {
+        "id": "CROQ-FAIL-3",
+        "name": "Rayan",
+        "dialogue": "Ay... (No hay mucho que se pueda hacer ahora... Espero esto no afecte mucho a la deuda de Tintelia...)",
+        "next": "CROQ-FAIL-4"
+    },
+    {
+        "id": "CROQ-FAIL-4",
+        "name": "Megan",
+        "dialogue": "Es desafortunado, ugh, tendremos que recolectar extra.",
+        "next": "CROQ-FAIL-5"
+    },
+    {
+        "id": "CROQ-FAIL-5",
+        "name": "Narrador",
+        "dialogue": "El aire era tan tenso que hasta se podría cortar con una splatana. Te preguntas si hubieras escogido otra opción si talves hubieran logrado recolectar el tesoro.",
+        "next": "CROQ-FAIL-6"
+    },
+    {
+        "id": "CROQ-FAIL-6",
+        "name": "Megan",
+        "dialogue": "Bueno, no ganamos nada quedandonos aquí, hay que seguir explorando.",
+        "next": "TEMP-2"
+    },
+    {
+        "id": "CROQ-SUCCESS-1",
+        "name": "Narrador",
+        "dialogue": "Regresando triunfal con el tesoro en mano los miembros del Clan Surimi empezaron a rodearlo, emocionados de averiguar que se encontraba dentro.",
+        "next": "CROQ-SUCCESS-2"
+    },
+    {
+        "id": "CROQ-SUCCESS-2",
+        "name": "Angie",
+        "dialogue": "¡OHHH! ¡ME PREGUNTO QUE SERÁ!",
+        "next": "CROQ-SUCCESS-3"
+    },
+    {
+        "id": "CROQ-SUCCESS-3",
+        "name": "Narrador",
+        "dialogue": "Antes de que siquiera pudieran discutirlo entre ustedes Angie ya se encontraba abriendo el cofre. Dentro de este había una gran cantidad de trozos de espiralita.",
+        "next": "CROQ-SUCCESS-4"
+    },
 ]
