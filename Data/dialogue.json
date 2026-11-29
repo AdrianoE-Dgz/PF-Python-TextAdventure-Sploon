@@ -1,90 +1,1356 @@
 [
     {
         "id": "narrator.start",
-        "name": "Nombre de Personaje",
-        "dialogue": "Frase que va a decir",
+        "name": "Narrador",
+        "dialogue": "Este eres tu, un habitante de Tintelia que trabaja a tiempo completo en como mecánico en su taller propio, aunque tu sueño siempre ha sido el de trabajar como piloto y viajar por todo el mundo",
+        "next": "INTRO-2"
+    },
+    {
+        "id": "INTRO-2",
+        "name": "Narrador",
+        "dialogue": "Un día, mientras caminabas por la plaza de la ciudad, encuentras un anuncio pegado en una de las calles principales",
+        "next": "INTRO-3"
+    },
+    {
+        "id": "INTRO-3",
+        "name": "Anuncio",
+        "dialogue": "Buscamos algun Inkling u Octoling lo suficientemente valiente y capaz para ser nuestro piloto en una dificil y peligrosa aventura en busca de un tesoro antiguo en un misterioso archipielago para cubrir la deuda de Tintelia. Firmado: Clan Surimi",
+        "next": "INTRO-4"
+    },
+    {
+        "id": "INTRO-4",
+        "name": "Narrador",
+        "dialogue": "Espera, tu eres alguien valiente y capaz... Vaya! Parece que esta es la oportunidad que has estado esperando toda tu vida! Te detienes un moemnto a pensarlo con calma y finalmente tomas una decisión:",
         "choice": [
             {
-                "id": "RES-0-1",
-                "dialogue":"Opcion1 *nombreJugador*",
-                "next":"opc.1"
+                "id": "RINT-1-1",
+                "dialogue":"Atender al anuncio",
+                "next":"INTRO-5"
             },
             {
-                "id": "RES-0-2",
-                "dialogue":"Opcion2",
-                "next":"opc.2"
-            },
-            {
-                "id": "RES-0-3",
-                "dialogue":"Opcion3",
-                "next":"opc.3"
+                "id": "RINT-1-2",
+                "dialogue":"Ignorar el anuncio",
+                "next":"INTRO-6"
             }
         ]
     },
     {
-        "id": "opc.1",
+        "id": "INTRO-6",
+        "name": "Narrador",
+        "dialogue": "Para que arriesgarse con algo así de peligroso? Lo mejor será pasar de el anuncio, quizas en otra ocasión... o tal vez no, sea como sea, por ahora prefieres quedarte como el amable mecánico local.",
+        "next": "Yes"
+    },
+    {
+        "id": "INTRO-5",
+        "name": "Narrador",
+        "dialogue": "Claro que si! Porque querrias desaprovechar lo que podría ser la oportunidad de tu vida. Decides atender al sitio marcado en el anuncio en donde te reciben tres caras de los más peculiares. La primera en presentarse es una Octoling morada con aspecto elegante.",
+        "next": "INTRO-7"
+    },
+    {
+        "id": "INTRO-7",
+        "name": "Megan",
+        "dialogue": "Que tal? Mi nombre es Megan, esta Inkling de aquí es Angie y tal como lo ves esta gran Mantarraya se llama Rayan",
+        "next": "INTRO-8"
+    },
+    {
+        "id": "INTRO-8",
+        "name": "Angie",
+        "dialogue": "Y juntos formamos el famoso y talentoso Clan Surimi!",
+        "next": "INTRO-9"
+    },
+    {
+        "id": "INTRO-9",
         "name": "*nombreJugador*",
-        "dialogue": "Elejiste Opcion 1 *nombreJugador*",
-        "next": "Yes"
+        "dialogue": "...",
+        "next": "INTRO-10"
     },
     {
-        "id": "opc.2",
-        "name": "Nombre de Personaje",
-        "dialogue": "Elejiste Opcion 2 *nombreJugador*",
-        "next": "Yes"
-    },
-    {
-        "id": "opc.3",
-        "name": "Nombre de Personaje",
-        "dialogue": "Elejiste Opcion 3",
+        "id": "INTRO-10",
+        "name": "Rayan",
+        "dialogue": "Ay... (Tu... nos conoces, cierto?)",
         "choice": [
             {
-                "id": "RES-3-1",
-                "dialogue":"Opcion1",
-                "next":"opc.4",
-                "requirement": ["RES-0-2"]
+                "id": "RINT-2-1",
+                "dialogue":"Claro! Soy fan de su música",
+                "next":"INTRO-11"
             },
             {
-                "id": "RES-3-2",
-                "dialogue":"Opcion2",
-                "next":"opc.4"
-            },
-            {
-                "id": "RES-3-3",
-                "dialogue":"Opcion3",
-                "next":"opc.4",
-                "requirement": ["RES-0-3"]
+                "id": "RINT-2-2",
+                "dialogue":"El...qué?",
+                "next":"INTRO-12"
             }
         ]
     },
     {
-        "id": "opc.4",
-        "name": "Nombre de Personaje",
-        "dialogue": "Elejiste Opcion 4 *nombreJugador*",
+        "id": "INTRO-11",
+        "name": "Megan",
+        "dialogue": "De verdad no nos conoces de nada? Bah, como sea...",
+        "next": "INTRO-13"
+    },
+    {
+        "id": "INTRO-12",
+        "name": "Angie",
+        "dialogue": "Ja! Ya sabía yo que me dabas un aire de fan, si es que somos asombrosos",
+        "next": "INTRO-13"
+    },
+    {
+        "id": "INTRO-13",
+        "name": "Rayan",
+        "dialogue": "Ay (A lo que vamos, necesitamos un piloto para nuestra aventura y parece que estas interesado, que te parece una pequeña prueba de vuelo para saber si tienes lo necesario?)",
+        "next": "INTRO-14"
+    },
+    {
+        "id": "INTRO-14",
+        "name": "Narrador",
+        "dialogue": "Bueno, aqui vamos, el sueño de tu vida esta a solo una prueba de distancia, quizas sea buena idea repasar el manual antes de nada",
         "choice": [
             {
-                "id": "RES-4-1",
-                "dialogue":"Opcion1",
-                "next":"opc.5",
-                "puntuacionMinima": "1"
+                "id": "RINT-3-1",
+                "dialogue":"Leer el manual",
+                "next":"INTRO-15"
             },
             {
-                "id": "RES-4-2",
-                "dialogue":"Opcion2",
-                "next":"opc.6"
+                "id": "RINT-3-2",
+                "dialogue":"No leer el manual",
+                "next":"INTRO-17"
             }
         ]
     },
     {
-        "id": "opc.5",
-        "name": "Nombre de Personaje",
-        "dialogue": "Elejiste Opcion 5",
+        "id": "INTRO-15",
+        "name": "Narrador",
+        "dialogue": "Decides que es buena idea leer el manual de vuelo, solo por si acaso, nunca esta mal estar preparado, además, parece que tiene buenos consejos sobre el uso y mantenimiento del avión.",
+        "next": "INTRO-16"
+    },
+    {
+        "id": "INTRO-16",
+        "name": "Narrador",
+        "dialogue": "Subes al avion y te acomodas en tu asiento, abrochas tu cinturón y te preparas para encender el avión. Revisas el tanque de combustible y enciendes el motor sin mayor complicación, que bien!",
+        "next": "INTRO-18"
+    },
+    {
+        "id": "INTRO-17",
+        "name": "Narrador",
+        "dialogue": "Subes al avion y te acomodas en tu asiento, abrochas tu cinturón y te preparas para encender el avión. Aunque, ya estando ahí, los nervios se apoderan de ti y olvidas como encender el avión 'Para que servía este botón?...' piensas, finalmente y después de un rato peleando, logras encender el avión, esperando que eso no te reste calificación en tu prueba",
+        "next": "INTRO-18"
+    },
+    {
+        "id": "INTRO-18",
+        "name": "Megan",
+        "dialogue": "Espera! Para evaluarte de manera correcta, uno de nosotros irá contigo en el avión, pero como somos generosos te dejaremos elegir quien irá contigo, a quien eliges?",
+        "choice": [
+            {
+                "id": "RINT-4-1",
+                "dialogue":"Megan",
+                "next":"INTRO-19"
+            },
+            {
+                "id": "RINT-4-2",
+                "dialogue":"Angie",
+                "next":"INTRO-20"
+            },
+            {
+                "id": "RINT-4-3",
+                "dialogue":"Rayan",
+                "next":"INTRO-21"
+            }
+        ]
+    },
+    {
+        "id": "INTRO-19",
+        "name": "Megan",
+        "dialogue": "Buena elección! Aunque te aviso que no seré amable contigo",
+        "next": "INTRO-22"
+    },
+    {
+        "id": "INTRO-20",
+        "name": "Angie",
+        "dialogue": "Genial! Esto va a ser divertido",
+        "next": "INTRO-22"
+    },
+    {
+        "id": "INTRO-21",
+        "name": "Rayan",
+        "dialogue": "Ay (Bueno, trataré de apoyarte en lo que pueda)",
+        "next": "INTRO-22"
+    },
+    {
+        "id": "INTRO-22",
+        "name": "Narrador",
+        "dialogue": "Una vez ambos están en el avión, llegó el momento de comenzar con la prueba de vuelo",
+        "next": "INTRO-23"
+    },
+    {
+        "id": "INTRO-23",
+        "name": "Narrador",
+        "dialogue": "La primera prueba es pasar a través de una serie de anillos en el circuito, parece que la prueba comienza fácil, entonces tu:",
+        "choice": [
+            {
+                "id": "RINT-5-1",
+                "dialogue":"Pasar a través del anillo",
+                "next":"INTRO-24"
+            },
+            {
+                "id": "RINT-5-2",
+                "dialogue":"Intentar una acrobacia",
+                "next":"INTRO-25"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-24",
+            "name": "Narrador",
+            "dialogue": "Mejor no alardear, manejas con cuidado y logras atravesar todos los anillos sin ningún problema",
+            "next": "INTRO-26"
+        },
+        {
+            "id": "INTRO-25",
+            "name": "Narrador",
+            "dialogue": "Esto es muy sencillo para ti, por lo que decides realizar algunos giros alrededor de los anillos para impresionar al Clan Surimi, sin embargo, tu plan reuslta siendo lo opuesto de lo que esperabas y de manera sorprendente esquivas todos y cada uno de los anillos",
+            "next": "INTRO-26"
+        },
+    {
+        "id": "INTRO-26",
+        "name": "Narrador",
+        "dialogue": "La segunda prueba parece ser superar un clima complicado, más concretamente, parece el especial de la lluvia de tinta, que decides hacer?",
+        "choice": [
+            {
+                "id": "RINT-6-1",
+                "dialogue":"Activar el limpiaparabrisas",
+                "next":"INTRO-27"
+            },
+            {
+                "id": "RINT-6-2",
+                "dialogue": "Atravesar la lluvia lo más rápido posible",
+                "next":"INTRO-28"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-27",
+            "name": "Narrador",
+            "dialogue": "Decides activar el limpiaparabrisas para poder ver con claridad y pasar la zona con cuidado y gracias a eso puedes salir de la tormenta",
+            "next": "INTRO-29"
+        },
+        {
+            "id": "INTRO-28",
+            "name": "Narrador",
+            "dialogue": "Decides que lo mejor será pasar la lluvia lo más rápido que puedas para llegar a una zona segura, sin embargo, la lluvia es demasiado densa y a mitad del camino practicamente ya no puedes ver nada, lo que provoca que tengas complicaciones para manejar el avión de manera adecuada",
+            "next": "INTRO-29"
+        },
+    {
+        "id": "INTRO-29",
+        "name": "Narrador",
+        "dialogue": "Al salir de la tormenta, escuchas un resonar un particular y conocido sonido de explosión, oh no, sabes lo que eso significa, una zona repleta de Splat Bombs!",
+        "choice": [
+            {
+                "id": "RINT-7-1",
+                "dialogue":"Llorar",
+                "next":"INTRO-30"
+            },
+            {
+                "id": "RINT-7-2",
+                "dialogue":"Rezar",
+                "next":"INTRO-31"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-30",
+            "name": "Narrador",
+            "dialogue": "Entras en pánico y comienzas a llorar, lo que provoca que pierdas el control del avión gracias a los nervios y recibas el impacto de la mayoría de las Splat Bombs, esperemos que eso no provoque daños mayores al avión",
+            "next": "INTRO-32"
+        },
+        {
+            "id": "INTRO-31",
+            "name": "Narrador",
+            "dialogue": "Sin saber que más hacer, decides comenzar a rezar y como por arte de magia, logras esquivar todas y cada una de las Splat Bombs, wow, quien podría pensar que eso resultó bien",
+            "next": "INTRO-32"
+        },
+    {
+        "id": "INTRO-32",
+        "name": "Narrador",
+        "dialogue": "Una vez fuera de la zona de peligro puedes observar que delante de ti hay un montón de pilares que dificultan tu paso, parece que hay dos caminos claros, cual decides tomar?",
+        "choice": [
+            {
+                "id": "RINT-8-1",
+                "dialogue":"Espacio angosto con menos pilares",
+                "next":"INTRO-33"
+            },
+            {
+                "id": "RINT-8-2",
+                "dialogue":"Espacio ancho con más pilares",
+                "next":"INTRO-34"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-33",
+            "name": "Narrador",
+            "dialogue": "A pesar de ser un espacio más reducido, parece que el área despejada es justa para que el avión pase, y así es! Haciendo uso de tus grandes habilidades logras encajar el avión de manera perfecta a través de los pilares",
+            "next": "INTRO-35"
+        },
+        {
+            "id": "INTRO-34",
+            "name": "Narrador",
+            "dialogue": "A pesar de ser un espacio más amplio, los pilares son demasiados y resulta muy complicado esquivarlos a todos, aunque finalmente lográs salir, parece que el avión recibió algunos daños en el trayecto",
+            "next": "INTRO-35"
+        },
+    {
+        "id": "INTRO-35",
+        "name": "Narrador",
+        "dialogue": "Luego de realizar estas pruebas complicadas estas listo para lo que sea! Y parece que la siguiente prueba es... romper un globo. Bueno, supongo que cada prueba tiene su propio objetivo. Entonces tu decides: ",
+        "choice": [
+            {
+                "id": "RINT-9-1",
+                "dialogue":"Simplemente chocar con el globo",
+                "next":"INTRO-36"
+            },
+            {
+                "id": "RINT-9-2",
+                "dialogue":"Realizar una acrobacia para romper el globo",
+                "next":"INTRO-37"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-36",
+            "name": "Narrador",
+            "dialogue": "Decides solo manejar directo al globo para no arriesgarte, sin embargo, justo antes de chocar con el globo una ráfaga de viento llega y lo mueve de tu trayectora, haciendo que esquivaras por completo el globo",
+            "choice": [
+                {
+                    "id": "RINT-E-1",
+                    "dialogue":"Continuar...",
+                    "next":"INTRO-M1",
+                    "requirement": ["RINT-4-1"]
+                },
+                {
+                    "id": "RINT-E-2",
+                    "dialogue":"Continuar...",
+                    "next":"INTRO-A1",
+                    "requirement": ["RINT-4-2"]
+                },
+                {
+                    "id": "RINT-E-3",
+                    "dialogue":"Continuar...",
+                    "next":"INTRO-R1",
+                    "requirement": ["RINT-4-3"]
+                }
+            ]
+        },
+        {
+            "id": "INTRO-37",
+            "name": "Narrador",
+            "dialogue": "Esta prueba es muy fácil así que porque no ponerle emoción a las cosas? Con un sorpendente giro en el aire logras acertar de lleno al globo, rompiendolo en el acto y de manera habilidosa",
+            "choice": [
+                {
+                    "id": "RINT-E-4",
+                    "dialogue":"Continuar...",
+                    "next":"INTRO-M1",
+                    "requirement": ["RINT-4-1"]
+                },
+                {
+                    "id": "RINT-E-5",
+                    "dialogue":"Continuar...",
+                    "next":"INTRO-A1",
+                    "requirement": ["RINT-4-2"]
+                },
+                {
+                    "id": "RINT-E-6",
+                    "dialogue":"Continuar...",
+                    "next":"INTRO-R1",
+                    "requirement": ["RINT-4-3"]
+                }
+            ]
+        },
+    {
+        "id": "INTRO-M1",
+        "name": "Narrador",
+        "dialogue": "De repente, Megan, quien llevaba todo el camino leyendo una revista, comenzó a quejarse de algo, lo cual comenzó una pelea entre ambos que termina con ella lanzandote su revista a la cara, bloqueandote la vista completamente. Rápido! Que vas a hacer?",
+        "choice": [
+            {
+                "id": "RINT-M-1",
+                "dialogue":"Regresar la revista",
+                "next":"INTRO-M2"
+            },
+            {
+                "id": "RINT-M-2",
+                "dialogue":"Aventar la revista hacia atrás",
+                "next":"INTRO-M3"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-M2",
+            "name": "Narrador",
+            "dialogue": "Decides no continuar con la pelea y simplemente le devuelves la revista a Megan, quien deja salir un sonido similar a un bufido y simplemente se regresa a leer su revista",
+            "next": "INTRO-38"
+        },
+        {
+            "id": "INTRO-M3",
+            "name": "Narrador",
+            "dialogue": "Furioso lanzas la revista hacia la parte de atrás del avión, sorprendiendo a Megan quien inmediatamente se lanza a por ella, golpeandote en la cara con los pies mientras la busca y estorbando tu visión aún más. Parece que esto va para largo...",
+            "next": "INTRO-38"
+        },
+    {
+        "id": "INTRO-A1",
+        "name": "Narrador",
+        "dialogue": "Sigues adelante hasta que de la nada, un sonido alto te hace saltar de tu asiento! Era Angie, quien resulta que acaba de ver una nube muy padre y te jala para que también la veas, entonces tu:",
+        "choice": [
+            {
+                "id": "RINT-A-1",
+                "dialogue":"Ignoras a Angie",
+                "next":"INTRO-A2"
+            },
+            {
+                "id": "RINT-A-2",
+                "dialogue":"Discutes con Angie",
+                "next":"INTRO-A3"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-A2",
+            "name": "Narrador",
+            "dialogue": "Prefieres no apartar la vista del camino y simplemente ignorar a Angie, quien parece que no estuvo muy contenta con eso, pues no paró de insistir y gritar, provocando que te distrajeras y no pudieras pilotar con de manera correcta",
+            "next": "INTRO-38"
+        },
+        {
+            "id": "INTRO-A3",
+            "name": "Narrador",
+            "dialogue": "Comienzas a discutir con Angie porque su reacción te asustó pero en mitad de la discusión apartas la vista y volteas a ver la nube, dandote cuenta que efectivamente, era una nube muy padre con forma de Cenutrín, así que ahora pasas a estar emocionado junto con ella y hablar sobre la nube",
+            "next": "INTRO-38"
+        },
+    {
+        "id": "INTRO-R1",
+        "name": "Narrador",
+        "dialogue": "De repente, Rayan tiene un accidente y derramba el vaso de la bebida que había estado tomando durante el camino sobre el tablero de control, dejando todo pegajoso, que deberías hacer ahora?",
+        "choice": [
+            {
+                "id": "RINT-R-1",
+                "dialogue":"Lamer el tablero",
+                "next":"INTRO-R2"
+            },
+            {
+                "id": "RINT-R-2",
+                "dialogue":"Echarle un cubo de agua al tablero",
+                "next":"INTRO-R3"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-R2",
+            "name": "Narrador",
+            "dialogue": "Apurado por hacer algo antes de que cause un daño, lo único que se te ocurre es lamer el tablero de control... lo que sorpendentemente resulta bastante eficiente, pues consigues limpiar el tablero a la vez que refrescas tu boca con una deliciosa bebida",
+            "next": "INTRO-38"
+        },
+        {
+            "id": "INTRO-R3",
+            "name": "Narrador",
+            "dialogue": "Entras en pánico y tomas la decisión de lanzar un cubo de agua sobre el tablero, lo que provoca que el teclado haga un corto circuito y el avión comience a sobrecalentarse... oh oh... parece que el avión está a punto de explotar, y aunque ambos intentan saltar lo más rápido, no logran llegar a los paracaídas antes de la explosión...",
+            "next": "Yes"
+        },
+    {
+        "id": "INTRO-38",
+        "name": "Narrador",
+        "dialogue": "Llegas a lo que parece ser la prueba final, en donde unas turbinas de viento provocan que el avión se descontrole, que vas a hacer?",
+        "choice": [
+            {
+                "id": "RINT-10-1",
+                "dialogue":"Montar el viento",
+                "next":"INTRO-39"
+            },
+            {
+                "id": "RINT-10-2",
+                "dialogue":"Ir en contra al viento",
+                "next":"INTRO-40"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-39",
+            "name": "Narrador",
+            "dialogue": "Siguiendo la direccion del viento, maniobras a través de las turbinas y lográs pasar los obstáculos con gracia y elegancia",
+            "next": "INTRO-41"
+        },
+        {
+            "id": "INTRO-40",
+            "name": "Narrador",
+            "dialogue": "Decides seguir la ruta curta e ir en contra del viento, sin embargo, eso solo consigue hacerlos perder el tiempo, pues la velocidad a la que avanzan es mínima y les cuesta continuar",
+            "next": "INTRO-41"
+        },
+    {
+        "id": "INTRO-41",
+        "name": "Narrador",
+        "dialogue": "Finalmente, cuando parece que ya habías teriminado tu prueba y estabas apunto de aterrizar, una parvada de pájaros se atraviesa en tu camino, lo que te deja con poco tiempo para decidir",
+        "choice": [
+            {
+                "id": "RINT-11-1",
+                "dialogue":"Esquivarlos por arriba",
+                "next":"INTRO-42"
+            },
+            {
+                "id": "RINT-11-2",
+                "dialogue":"Esquivarlos por abajo",
+                "next":"INTRO-43"
+            }
+        ]
+    },
+        {
+            "id": "INTRO-42",
+            "name": "Narrador",
+            "dialogue": "Decides maniobrar y esquivar los pájaros por encima, lo que te deja con un margen más amplio para poder aterrizar tranquilamente una vez despejado",
+            "next": "INTRO-44"
+        },
+        {
+            "id": "INTRO-43",
+            "name": "Narrador",
+            "dialogue": "Decides esquivar los pájaros por debajo, lo que provoca que caigas en picada y tengas un aterrizaje complicado",
+            "next": "INTRO-44"
+        },
+    {
+        "id": "INTRO-44",
+        "name": "Narrador",
+        "dialogue": "Finalmente, llegó el momento de saber los resultados de tu prueba. Con muchos nervios sales del avión y...",
+        "choice": [
+            {
+                "id": "RINT-12-1",
+                "dialogue":"Continuar...",
+                "next":"INTRO-45",
+                "puntuacionMinima": "5"
+            },
+            {
+                "id": "RINT-12-2",
+                "dialogue":"Continuar...",
+                "next":"INTRO-46"
+            }
+        ]
+    },
+    {
+        "id": "INTRO-46",
+        "name": "Megan",
+        "dialogue": "Bueno... lo lamento, pero no pasaste la prueba. Gracias por participar pero nosotros te llamamos",
         "next": "Yes"
     },
     {
-        "id": "opc.6",
-        "name": "Nombre de Personaje",
-        "dialogue": "Elejiste Opcion 6",
+        "id": "INTRO-45",
+        "name": "Megan",
+        "dialogue": "Bueno... Felicidades! Parece que encontramos a nuestro piloto",
+        "next": "INTRO-47"
+    },
+    {
+        "id": "INTRO-47",
+        "name": "Angie",
+        "dialogue": "Siii! Ahora podemos poner rumbo a las Islas Espiralita! A buscar esos jugosos tesoros!",
+        "choice": [
+            {
+                "id": "RINT-13-1",
+                "dialogue":"Antes del despuegue...",
+                "next":"INTRO-48",
+                "puntuacionMinima": "8"
+            },
+            {
+                "id": "RINT-13-2",
+                "dialogue":"Vamos allá!",
+                "next":"INTRO-49"
+            }
+        ]
+    },
+    {
+        "id": "INTRO-48",
+        "name": "Narrador",
+        "dialogue": "Decides prepararte para el viaje que estas a punto de realizar, así que vuelves a tu taller para obtener provisiones, y en el último momento decides empacar una cosa más: ",
+        "choice": [
+            {
+                "id": "RINT-14-1",
+                "dialogue":"Peluche de Justito",
+                "next":"INTRO-49"
+            },
+            {
+                "id": "RINT-14-2",
+                "dialogue":"Tanque de tinta extra",
+                "next":"INTRO-49"
+            },
+            {
+                "id": "RINT-14-3",
+                "dialogue":"Caja de herramientas",
+                "next":"INTRO-49"
+            }
+        ]
+    },
+    {
+        "id": "INTRO-49",
+        "name": "Narrador",
+        "dialogue": "Bien! LLegó el momento del viaje, al fin vas a cumplir tu sueño. Junto al Clan Surimi subieron al avión y pusieron rumbo a las Islas Espiralita",
+        "next": "INTRO-50"
+    },
+    {
+        "id": "INTRO-50",
+        "name": "Narrador",
+        "dialogue": "Luego de horas volando y un viaje para nada tranquilo, parece que a lo lejos pudieron observar unas islas algo peculiares, cuando de repente un misterioso tornado apareció frente a ustedes. Intentaste salir de ahí con todas tus habilidades, sin embargo, el tornado era demasiado fuerte y terminó arrastrandolos, haciendo que quedaran varados en una de las islas desiertas...",
+        "next": "INICIO-1"
+    },
+    {
+        "id": "INICIO-1",
+        "name": "Narrador",
+        "dialogue": "Un mes después y con la base flotante ya construida, tu y el Clan Surimi se ponen de acuerdo en que deben buscar una manera de volver a tintelia, y para ello, deciden buscar componentes para mejorar la base y hacer que se mueva",
+        "next": "INICIO-2"
+    },
+    {
+        "id": "INICIO-2",
+        "name": "Narrador",
+        "dialogue": "Decides aventurarte a la isla más cercana en compañia de tu confiable lanzatintas, en donde encuentras unos fragmentos de cristales misteriosos llamados espiralita que decides recoger por si llegaran a ser de utilidad, al avanzar un poco más, encuentras un grupo de salmónidos que te bloquean el paso, que decides hacer?",
+        "choice": [
+            {
+                "id": "RIN-1-1",
+                "dialogue":"Combatir",
+                "next":"INICIO-3"
+            },
+            {
+                "id": "RIN-1-2",
+                "dialogue":"Esquivarlos",
+                "next":"INICIO-4"
+            }
+        ]
+    },
+    {
+        "id": "INICIO-3",
+        "name": "Narrador",
+        "dialogue": "Decides lanzarte al combate directamente, y aunque terminas un poco dañado con tinta enemiga, sales victorioso y continuas con tu camino, no sin antes conseguir algunos de los materiales que soltaron los salomnidos",
+        "next": "INICIO-5"
+    },
+    {
+        "id": "INICIO-4",
+        "name": "Narrador",
+        "dialogue": "Te acercas de manera sigilosa para evitar que los salmonidos se den cuenta de tu presencia y continuas con tu camino",
+        "next": "INICIO-5"
+    },
+    {
+        "id": "INICIO-5",
+        "name": "Narrador",
+        "dialogue": "Avanzas por el camino pintando todo a tu paso hasta que algo bloquea tu camino",
+        "next": "INICIO-6"
+    },
+    {
+        "id": "INICIO-6",
+        "name": "Megan",
+        "dialogue": "Ese salmon que tienes en frente es un Gran Salmonido, parece bastante fuerte pero confio en que puedes contra el sin problemas",
+        "choice": [
+            {
+                "id": "RIN-2-1",
+                "dialogue":"Confias en el consejo de Megan y te enfrentas a el",
+                "next":"INICIO-7"
+            },
+            {
+                "id": "RIN-2-2",
+                "dialogue":"Decides evitar enfrentarte a el",
+                "next":"INICIO-8"
+            }
+        ]
+    },
+    {
+        "id": "INICIO-7",
+        "name": "Narrador",
+        "dialogue": "Como sugirió Megan, decides enfrentarte al Gran Salmonido, manteniendo tu distancia y evitando a los pequeños compañeros que lo acompañan, y despues de una dura batalla sales victorioso",
+        "next": "INICIO-9"
+    },
+    {
+        "id": "INICIO-8",
+        "name": "Narrador",
+        "dialogue": "Cuando te acercas al Gran Salmonido este se percata de tu presencia y comienza a perseguirte, y mientras intentas huir, resultas gravemente dañado por la tinta rival y quedas fuera de combate",
         "next": "Yes"
+    },
+    {
+        "id": "INICIO-9",
+        "name": "Angie",
+        "dialogue": "Oye! Ese Salmonote soltó algo no? Parece un lanzatintas, pero tiene algo diferente",
+        "next": "INICIO-10"
+    },
+    {
+        "id": "INICIO-10",
+        "name": "Narrador",
+        "dialogue": "Recoges el arma obtenida del Gran Salmonido y sigues adelante hasta encontrar una especie de maquina extraña. Pensando que podría ser de utilidad, deciden llevarla hasta la base flotante.",
+        "next": "INICIO-11"
+    },
+    {
+        "id": "INICIO-11",
+        "name": "Narrador",
+        "dialogue": "Entre los cuatro se encargan de limpiar el artefacto que encontraron revelando que la maquina extraña es en realidad una especie de robot que el Clan Surimi decide utilizar para acompañarte a la siguiente busqueda",
+        "next": "ISLA1-1"
+    },
+    {
+        "id": "ISLA1-1",
+        "name": "Narrador",
+        "dialogue": "Acompañado de Rayan, deciden adentrarse en la zona más cercana de la siguiente isla gracias a Angie que sin previo aviso decidió lanzarlos utilizando la grúa. Al caer, descubren que el robot tiene un radar incluido que permite localizar los tesoros más cercanos, por lo que se ponen en marcha al primer tesoro",
+        "next": "ISLA1-2"
+    },
+    {
+        "id": "ISLA1-2",
+        "name": "Rayan",
+        "dialogue": "Mira! Ahí adelante está el cristal que marcó el radar, aunque un grupo de salmonidos está protegiendolo, creo que lo mejor es encargarnos de ellos antes de ir por el cristal, tu que dices?",
+        "choice": [
+            {
+                "id": "RI1-3-1",
+                "dialogue":"Hacer caso a Rayan e ir por los salmonidos",
+                "next":"ISLA1-3"
+            },
+            {
+                "id": "RI1-3-2",
+                "dialogue":"Ignorarlos e ir directo por el cristal",
+                "next":"ISLA1-4"
+            }
+        ]
+    },
+        {
+            "id": "ISLA1-4",
+            "name": "Narrador",
+            "dialogue": "De camino al cristal terminas rodeado por los salmones y sin una salida clara, entonces, recuerdas haber visto que el robot venia equipado con equipo de combate, que decides hacer?",
+            "choice": [
+                {
+                    "id": "RI1-4-1",
+                    "dialogue":"Pedirle ayuda a Rayan",
+                    "next":"ISLA1-5"
+                },
+                {
+                    "id": "RI1-4-2",
+                    "dialogue":"Enfrentarte solo a los salmonidos",
+                    "next":"ISLA1-6"
+                }
+            ]
+        },
+            {
+                "id": "ISLA1-5",
+                "name": "Narrador",
+                "dialogue": "Llamas a Rayan quien se acerca y usa el robot para lanzar tinta a los salmones que te rodean y crear una salida para ti y juntos acaban con el grupo de salmones y continuan hacia el cristal",
+                "next": "ISLA1-6-1"
+            },
+            {
+                "id": "ISLA1-6",
+                "name": "Narrador",
+                "dialogue": "A pesar de tus intentos por escapar, la emboscada fue demasiado para ti y terminas derrotado por los salmonidos",
+                "next": "Yes"
+            },
+        {
+            "id": "ISLA1-3",
+            "name": "Narrador",
+            "dialogue": "Decides tomar precauciones y con ayuda de Rayan se encargan de acabar con los salmonidos sin ningun problema",
+            "next": "ISLA1-6-1"
+        },
+    {
+        "id": "ISLA1-6-1",
+        "name": "Narrador",
+        "dialogue": "Al acercarse al cristal, Rayan activa el taladro equipado al robot, lo que les permite destruir el cristal y obtener muchas recompensas como componentes y fragmentos de cristal.",
+        "next": "ISLA1-6-2"
+    },
+    {
+        "id": "ISLA1-6-2",
+        "name": "Rayan",
+        "dialogue": "Ay... (Oye, creo que vi algo brillar al otro del muro, pero parece que necesitamos un gran salto para llegar hasta allá y si fallamos podríamos caer al agua, podría ser importante... pero la decisión es tuya)",
+        "choice": [
+            {
+                "id": "RI1-9-1",
+                "dialogue":"Arriesgarse y saltar al otro lado",
+                "next":"ISLA1-6-3"
+            },
+            {
+                "id": "RI1-9-2",
+                "dialogue":"Mejor no arriesgarse",
+                "next":"ISLA1-6-5"
+            }
+        ]
+    },
+        {
+            "id": "ISLA1-6-3",
+            "name": "Narrador",
+            "dialogue": "Aún con el posible riesgo de caer decidiste que la posibilidad de un tesoro valía la pena, así que pintando el suelo a tu alrededor tomaste todo el impulso que podías y... llegaste al otro lado, con bastante margen la verdad, bueno, supongo que no era un salto muy arriesgado despues de todo.",
+            "next": "ISLA1-6-4"
+        },
+        {
+            "id": "ISLA1-6-4",
+            "name": "Narrador",
+            "dialogue": "Al caer encontraste un monton de cajas de las cuales destacaba una de un particular color naranja. Al dispararles y destruirlas te diste cuenta que la caja naranja contenía una especie de brújula que guíaba a otra isla, puede que resulte útil en un futuro.",
+            "next": "ISLA1-7"
+        },
+        {
+            "id": "ISLA1-6-5",
+            "name": "Narrador",
+            "dialogue": "A pesar de la tentación por saber que había al otro lado decidiste seguir adelante, ya habrán más tesoros menos peligrosos",
+            "next": "ISLA1-7"
+        },
+    {
+        "id": "ISLA1-7",
+        "name": "Narrador",
+        "dialogue": "Continuan con su camino y encuentran un cristal enorme, pero al acercarse un par de salmonidos grandes sale por la derecha y una horda de salmonidos pequeños por la izquierda, no queda mas remedio que enfrentarse a ellos, que deberían hacer?",
+        "choice": [
+            {
+                "id": "RI1-5-1",
+                "dialogue":"Acercarse por la izquierda",
+                "next":"ISLA1-8"
+            },
+            {
+                "id": "RI1-5-2",
+                "dialogue":"Acercarse por la derecha",
+                "next":"ISLA1-9"
+            }
+        ]
+    },
+        {
+            "id": "ISLA1-8",
+            "name": "Narrador",
+            "dialogue": "Decides encargarte de los salmones pequeños primeros, pero al darte cuenta que son demasiados decides alejarte un poco para tomar distancia, que haces ahora?",
+            "choice": [
+                {
+                    "id": "RI1-6-1",
+                    "dialogue":"Pintar el suelo a tu alrededor",
+                    "next":"ISLA1-10"
+                },
+                {
+                    "id": "RI1-6-2",
+                    "dialogue":"Continuar atacando desde lejos",
+                    "next":"ISLA1-11"
+                }
+            ]
+        },
+            {
+                "id": "ISLA1-10",
+                "name": "Narrador",
+                "dialogue": "Gracias a pintar todo el suelo consigues ganar algo de terreno y derrotar al resto de salmonidos",
+                "next": "ISLA1-14"
+            },
+            {
+                "id": "ISLA1-11",
+                "name": "Narrador",
+                "dialogue": "Decides mantener tu distancia y acabar con los salmonidos desde lejos de manera más segura",
+                "next": "ISLA1-14"
+            },
+        {
+            "id": "ISLA1-9",
+            "name": "Narrador",
+            "dialogue": "Decides encargarte de los salmonidos grandes, que aunque son pocos son bastante resistentes y te cuesta lidiar con ellos, que haces?",
+            "choice": [
+                {
+                    "id": "RI1-7-1",
+                    "dialogue":"Buscar altura en alguna plataforma cercana",
+                    "next":"ISLA1-12"
+                },
+                {
+                    "id": "RI1-7-2",
+                    "dialogue":"Intentar atacarlos por la espalda",
+                    "next":"ISLA1-13"
+                }
+            ]
+        },
+            {
+                "id": "ISLA1-12",
+                "name": "Narrador",
+                "dialogue": "Decides subir por una rampa cercana para tomar altura y poder acabar con los salmones con mayor seguridad",
+                "next": "ISLA1-14"
+            },
+            {
+                "id": "ISLA1-13",
+                "name": "Narrador",
+                "dialogue": "Con mucha valentía decides lanzarte hacia los grandes salmones, nadando en tu tinta y pasando por atrás de ellos de manera que los tomas por sorpresa",
+                "next": "ISLA1-14"
+            },
+    {
+        "id": "ISLA1-14",
+        "name": "Rayan",
+        "dialogue": "Son demasiados! Parece que estamos en una situacion complicada, pero no te preocupes, que aún me queda un truco bajo la manga, déjamelo a mi!",
+        "choice": [
+            {
+                "id": "RI1-8-1",
+                "dialogue":"Confiar en Rayan",
+                "next":"ISLA1-15"
+            },
+            {
+                "id": "RI1-8-2",
+                "dialogue":"Intentar lidar con esto tu mismo",
+                "next":"ISLA1-16"
+            }
+        ]
+    },
+        {
+            "id": "ISLA1-16",
+            "name": "Narrador",
+            "dialogue": "Aún con la desventaja, decides ignorar la ayuda de Rayan y enfrentarte a ellos tu solo, lo cual no termina para nada bien. Son demasiados salmonidos para lidiar con ellos tu solo, por lo que terminas siendo derrotado por ellos.",
+            "next": "Yes"
+        },
+        {
+            "id": "ISLA1-15",
+            "name": "Narrador",
+            "dialogue": "Decides seguir con la idea de Rayan. De repente, Rayan sale del robot y comienza a brillar, entonces, Rayan decide usar su tecnica secreta y comienza a lanzar tornados de tinta mientras se abre paso entre los salmonidos, acabando con todos de manera soprendente.",
+            "next": "ISLA1-17"
+        },
+        {
+            "id": "ISLA1-17",
+            "name": "Narrador",
+            "dialogue": "Luego de acabar con los salmonidos y utilizar el taladro para destruir el cristal gigante, descubren que en su interior se encuentra un cofre del tesoro, por lo que deciden llevarlo con ustedes de regreso a la base flotante.",
+            "next": "ISLA1-18"
+        },
+        {
+            "id": "ISLA1-18",
+            "name": "Megan",
+            "dialogue": "Eh? Eso es un cofre de tesoro?",
+            "next": "ISLA1-19"
+        },
+        {
+            "id": "ISLA1-19",
+            "name": "Angie",
+            "dialogue": "QUE ES? QUE ES? Quiero verlo!",
+            "next": "ISLA1-20"
+        },
+        {
+            "id": "ISLA1-20",
+            "name": "Narrador",
+            "dialogue": "Con la emoción a tope todos juntos decidieron abrir el cofre misterioso. Dentro encontraron un monton de materiales y fragmentos de espiralita, además, en el fondo del cofre se encontraba una especie de estatua antigua con forma de salmonido",
+            "next": "ISLA1-21"
+        },
+        {
+            "id": "ISLA1-21",
+            "name": "Angie",
+            "dialogue": "Que se supone que es esto?",
+            "next": "ISLA1-22"
+        },
+        {
+            "id": "ISLA1-22",
+            "name": "Megan",
+            "dialogue": "No lo se, pero un tesoro salmonido así parece que tener un gran valor",
+            "next": "ISLA1-23"
+        },
+        {
+            "id": "ISLA1-23",
+            "name": "Rayan",
+            "dialogue": "Ay! (Quizas podamos conseguir alguien que lo compre a buen precio y así aportarlo a la deuda de Tintelia)",
+            "next": "ISLA1-24"
+        },
+        {
+            "id": "ISLA1-24",
+            "name": "Angie",
+            "dialogue": "Bien pensado!, quizas sea buena idea seguir explorando las Islas Espiralita en busca de más tesoros como este",
+            "next": "ISLA1-25"
+        },
+        {
+            "id": "ISLA1-25",
+            "name": "Narrador",
+            "dialogue": "Así pues, marcó su nueva meta: Encontrar más tesoros y reliquias para completar la deuda de su amada Tintelia. Con su nuevo objetivo en mente, pusieron rumbo a la siguiente isla.",
+            "next": "ISLA2-1"
+        },
+    {
+        "id": "ISLA2-1",
+        "name": "Narrador",
+        "dialogue": "Al interactuar con el robot, parece que el mapa integrado marca más de un destino",
+        "choice": [
+            {
+                "id": "RI2-1-1",
+                "dialogue":"Vamos a la siguiente isla",
+                "next":"ISLA2-2"
+            },
+            {
+                "id": "RI2-1-2",
+                "dialogue":"Esa isla misteriosa...",
+                "next":"ISLA2-E1",
+                "requirement": ["RI1-9-1"]
+            }
+        ]
+    },
+        {
+            "id": "ISLA2-E1",
+            "name": "Narrador",
+            "dialogue": "Parece que la brújula que tu y Rayan encontraron marca el camino a una isla especial. Sin más espera, pusiste rumbo a ese lugar.",
+            "next": "ISLA2-E2"
+        },
+        {
+            "id": "ISLA2-E2",
+            "name": "Narrador",
+            "dialogue": "El sitio misterioso parecia ser una especie de isla artificial, pues los muros y el suelo mismo parecian estar hechos de metal. Al entrar, una extraña máquina se llevó todo tu equipo de combate y te dejó únicamente con un artilugio que te permitia realizar sprints utilizando tinta llamado acelerobomba, y después, un monton de aros aparecio en frente de ti y a lo largo del camino.",
+            "next": "ISLA2-E3"
+        },
+        {
+            "id": "ISLA2-E3",
+            "name": "Megan",
+            "dialogue": "Creo que esto es una especie de prueba...",
+            "next": "ISLA2-E4"
+        },
+        {
+            "id": "ISLA2-E4",
+            "name": "Narrador",
+            "dialogue": "Efectivamente, esto es una prueba. Utilizando el artilugio que acabas de obtener comenzaste a atravesar cada uno de los aros que había por el camino, hasta que llegaste a un punto en donde el camino se cortaba.",
+            "next": "ISLA2-E5"
+        },
+        {
+            "id": "ISLA2-E5",
+            "name": "Angie",
+            "dialogue": "Mira ese aro flotante! Parece que deberás dar un salto de fe, pero como? No parece estar tan lejos pero no se si llegues de un salto...",
+            "choice": [
+                {
+                    "id": "RI2-E-1",
+                    "dialogue":"Tomar impulso y saltar usando el artilugio",
+                    "next":"ISLA2-E6"
+                },
+                {
+                    "id": "RI2-E-2",
+                    "dialogue":"Tomar impulso y saltar sin el artilugio",
+                    "next":"ISLA2-E7"
+                },
+                {
+                    "id": "RI2-E-3",
+                    "dialogue":"Saltar unicamente usando el artilugio",
+                    "next":"ISLA2-E8"
+                },
+                {
+                    "id": "RI2-E-4",
+                    "dialogue":"Saltar sin impulso ni artilugio",
+                    "next":"ISLA2-E9"
+                }
+            ]
+        },
+            {
+                "id": "ISLA2-E6",
+                "name": "Narrador",
+                "dialogue": "Usando todas tus fuerzas saltaste lo más lejos que pudiste y cuando más alto estabas, utilizaste el artilugio para impulsarte, logrando atravezar el aro, pero cuando comenzaste a caer te diste cuenta de que estabas a punto de pasar la plataforma, quizas fue demasiado impulso...",
+                "next": "Yes"
+            },
+            {
+                "id": "ISLA2-E7",
+                "name": "Narrador",
+                "dialogue": "Tomaste distancia y nadaste lo más rápido que pudiste, pero al llegar al borde te resbalaste y caiste de la plataforma...",
+                "next": "Yes"
+            },
+            {
+                "id": "ISLA2-E8",
+                "name": "Narrador",
+                "dialogue": "Con muchos nervios, decidiste saltar directamente apuntando al aro flotante, y justo antes de atravesarlo, usar el artilugio para tener un mayor impulso. Al atravesar el aro y comenzar a caer parecía que no ibas a lograrlo, pero por suerte lograste aterrizar dentro de la plataforma.",
+                "next": "ISLA2-E10"
+            },
+            {
+                "id": "ISLA2-E9",
+                "name": "Narrador",
+                "dialogue": "Me gusta tu entusiasmo, pero parece que eso no fue suficiente para llegar al otro lado... Ni al aro flotante",
+                "next": "Yes"
+            },
+        {
+            "id": "ISLA2-E10",
+            "name": "Narrador",
+            "dialogue": "Del otro lado, encontraste una especie de bóveda que guardaba un libro en su interior. El libro contenía una gran cantidad de consejos de supervivencia y combate de los cuales puedes aprender mucho",
+            "next": "ISLA2-E11"
+        },
+        {
+            "id": "ISLA2-E11",
+            "name": "Narrador",
+            "dialogue": "Una vez completada la prueba, recibiste de vuelta tu equipo de combate. Emocionado, decidiste volver rapidamente a la base para poder continuar con tu aventura y poner en práctica los nuevos trucos que aprendiste",
+            "next": "ISLA2-2"
+        },
+    {
+        "id": "ISLA2-2",
+        "name": "Angie",
+        "dialogue": "Esperen! Ahora yo quiero manejar el robot, quiero ponerme a prueba contra algunos salmonidos",
+        "next": "ISLA2-3"
+    },
+    {
+        "id": "ISLA2-3",
+        "name": "Narrador",
+        "dialogue": "Con tu nueva acompañante pusieron rumbo a la siguiente isla, pero al llegar notaron que parecía practicamente vacía. Luego de buscar durante un rato sin mucho progreso y justo cuando planeaban volver a la base, el robot comenzo a emitir un sonido extraño.",
+        "next": "ISLA2-4"
+    },
+    {
+        "id": "ISLA2-4",
+        "name": "Angie",
+        "dialogue": "EH? Mira! El radar del robot encontró algo... abajo de nosotros? Parece que podemos usar el taladro para excavar, venga! Vamos allá",
+        "next": "ISLA2-5"
+    },
+    {
+        "id": "ISLA2-5",
+        "name": "Narrador",
+        "dialogue": "Entonces, montado el la espalda del robot y con ayuda de Angie comenzaron a excavar hacia el centro de la isla. Dentro, encontraron una esecie de caverna repleta de salmonidos, aunque uno de ellos era diferente, estaba protegido por un escudo y un rodillo, parecia estar cubierto de cristales de sal y un aura roja brillante",
+        "next": "ISLA2-6"
+    },
+    {
+        "id": "ISLA2-6",
+        "name": "Angie",
+        "dialogue": "Espera, ese salmonido del centro... parece ser el lider del grupo, se ve mucho más fuerte que los demás, hay que tener cuidado con él. Que quieres hacer?",
+        "choice": [
+            {
+                "id": "RI2-2-1",
+                "dialogue":"Encargarte de los demás salmonidos primero",
+                "next":"ISLA2-7"
+            },
+            {
+                "id": "RI2-2-2",
+                "dialogue":"Ir directo a por el lider",
+                "next":"ISLA2-8"
+            }
+        ]
+    },
+        {
+            "id": "ISLA2-8",
+            "name": "Narrador",
+            "dialogue": "Sin perder más tiempo corriste en la direccion del gran salmon sin hacer caso de tus alrededores, comenzaste a intentar atacar al lider sin ningún progreso, ya que el escudo lo defendía de cada uno de tus disparos. Mientras tanto, el resto de salmones comenzaron a atacarte en conjunto, reduciendo tu movilidad y tu dejandote practicamente vulnerable, tus opciones se ven reducidas en este momento",
+            "choice": [
+                {
+                    "id": "RI2-3-1",
+                    "dialogue":"Salir nadando de ahí",
+                    "next":"ISLA2-9"
+                },
+                {
+                    "id": "RI2-3-2",
+                    "dialogue":"Usar un artilugio para intentar escapar",
+                    "next":"ISLA2-10",
+                    "requirement": ["RI2-1-2"]
+                }
+            ]
+        },
+            {
+                "id": "ISLA2-9",
+                "name": "Narrador",
+                "dialogue": "Intentas pintar a tu alrededor como puedes para salir nadando de ahí, sin embargo, la gran cantidad de salmonidos no te dejaba apuntar de manera correcta, y al intentar escapar un golpe de uno de los salmones te dejó fuera de combate.",
+                "next": "Yes"
+            },
+            {
+                "id": "ISLA2-10",
+                "name": "Narrador",
+                "dialogue": "Recordaste un consejo que leíste en el libro y de manera audaz, te lanzaste directo a los salmonidos. Mientras esquivabas sus golpes pudiste observar una pequeña zona libre entre ellos, por lo que esperaste al momento adecuado para utilizar tu acelerobomba y poder escapar de ahí",
+                "next": "ISLA2-11"
+            },
+            {
+                "id": "ISLA2-11",
+                "name": "Angie",
+                "dialogue": "Uff, eso estuvo cerca, creo que lo mejor será encargarnos de los secuaces primero",
+                "next": "ISLA2-7"
+            },
+        {
+            "id": "ISLA2-7",
+            "name": "Narrador",
+            "dialogue": "Mejor limpiar la zona antes de ir por el lider, así que mientras Angie se encarga de acabar con los salmonidos pequeños, tu te centras en los salmonidos grandes",
+            "next": "ISLA2-12"
+        },
+        {
+            "id": "ISLA2-12",
+            "name": "Angie",
+            "dialogue": "Eso es! Formamos un equipo imparable! Ahora solo nos queda encargarnos del lider, pero ese rodillo parece que nos va a dar muchos problemas, que debemos hacer?",
+            "choice": [
+                {
+                    "id": "RI2-4-1",
+                    "dialogue":"Disparar al rodillo para destruirlo",
+                    "next":"ISLA2-13"
+                },
+                {
+                    "id": "RI2-4-2",
+                    "dialogue":"Rodearlo y tomarlo por la espalda",
+                    "next":"ISLA2-17"
+                }
+            ]
+        },
+        {
+            "id": "ISLA2-13",
+            "name": "Narrador",
+            "dialogue": "Pensando en una manera de lidiar con el problema, se te ocurrio que podrias obstruir el rodillo con un poco de tinta, por lo que con ayuda de Angie disparan al rodillo del lider hasta que provocan un sobrecalentamiento y causan que este se detenga",
+            "next": "ISLA2-14"
+        },
+        {
+            "id": "ISLA2-14",
+            "name": "Narrador",
+            "dialogue": "Con el lider ahora indefenso, piensas en la mejor manera de aprovechar la oportunidad",
+            "choice": [
+                {
+                    "id": "RI2-5-1",
+                    "dialogue":"Pedir ayuda a Angie",
+                    "next":"ISLA2-15"
+                },
+                {
+                    "id": "RI2-5-2",
+                    "dialogue":"Usar el lanzatintas en las zonas desprotegidas",
+                    "next":"ISLA2-16"
+                }
+            ]
+        },
+            {
+                "id": "ISLA2-15",
+                "name": "Narrador",
+                "dialogue": "Cuando te esuchó, pudiste ver un aura brillante envolver a Angie, quien salió del robot y con ayuda de su flauta usó su técnica secreta con la cual llamó a su grupo de anguilas, las cuales comenzaron a caer con todas sus fuerzas a manera de lluvia, causando daño letal al lider en cada lugar en el que caían",
+                "next": "ISLA2-18"
+            },
+            {
+                "id": "ISLA2-16",
+                "name": "Narrador",
+                "dialogue": "Aprovechando que el lider no podia moverse, comenzaste a girar a su alrededor, disparando a cada zona desprotegida que encontrabas para dañar al salmon, de manera que el daño se iba acumulando hasta que fue suficiente para dejar fuera de combate al enorme salmon",
+                "next": "ISLA2-18"
+            },
+        {
+            "id": "ISLA2-17",
+            "name": "Narrador",
+            "dialogue": "A pesar de lo arriesgado que sonaba, pensaste que lo mejor sería atacar al salmonido por la espalda, pues no tenía forma de protegerse y debido a su tamaño le resultaria dificil seguirte el paso. Así pues, utilizando todo tu equipo disparaste al lider mientras mantenias tu posicion hasta que acabaste con el",
+            "next": "ISLA2-18"
+        },
+    {
+        "id": "ISLA2-18",
+        "name": "Narrador",
+        "dialogue": "Con el enorme salmonido derrotado y con los animos por los cielos, ambos decidieron volver a la base flotante para planear su siguiente exploración",
+        "next": "ISLA2-19"
+    },
+    {
+        "id": "ISLA2-19",
+        "name": "Rayan",
+        "dialogue": "Ay! (Miren! Parece que el robot esta detectando una señal intensa en esa isla lejana)",
+        "next": "ISLA2-20"
+    },
+    {
+        "id": "ISLA2-20",
+        "name": "Megan",
+        "dialogue": "Genial! Probablemente encontremos un tesoro muy valioso ahí, y no pienso perdérmelo, es mi turno de usar el robot",
+        "next": "ISLA2-21"
+    },
+    {
+        "id": "ISLA2-21",
+        "name": "Angie",
+        "dialogue": "Ow, bueno esta bien, solo no te olvides de traer ese tesoro de regreso a la base!",
+        "next": "ISLA2-22"
+    },
+    {
+        "id": "ISLA2-22",
+        "name": "Narrador",
+        "dialogue": "Dicho esto, ambos partieron rumbo a aquella isla lejana con la esperanza de encontrar un tesoro que de una vez por todas les permita obtener una buena cantidad de dinero para Tintelia",
+        "next": "JEFE1-1"
+    },
+    {
+        "id": "JEFE1-1",
+        "name": "Narrador",
+        "dialogue": "Cuando llegaron a la isla, notaron que tenia un aire distinto a las demás. Era una especie de caverna húmeda y oscura y a la orilla se encontraban los restos de un barco pirata.",
+        "next": "JEFE1-2"
+    },
+    {
+        "id": "JEFE1-2",
+        "name": "Megan",
+        "dialogue": "Que sitio más raro, que es eso en lo alto del barco?",
+        "next": "JEFE1-3"
+    },
+    {
+        "id": "JEFE1-3",
+        "name": "Narrador",
+        "dialogue": "Al acercarte, notaste que en el barco había un salmonido gigante, más grande que cualquiera que hayas visto hasta el momento, tenía unas alas enormes, cristales naranjas salían de su espalda y estaba rodeado de cadenas por todo su cuerpo. Fue en ese momento que el salmonido despertó, extendió sus alas y dejó salir un grito que los dejó a ambos aturdidos.",
+        "next": "JEFE1-4"
+    },
+    {
+        "id": "JEFE1-4",
+        "name": "Megan",
+        "dialogue": "Parece que tendremos que enfrentarnos a el, ten cuidado y no bajes la guardia",
+        "next": "JEFE1-5"
+    },
+    {
+        "id": "JEFE1-5",
+        "name": "Narrador",
+        "dialogue": "Mientras apuntas al jefe observas que este comienza a lanzar unos tornados de tinta que cubren todo a su paso y te provocan bastante daño, entonces, cuando estabas intentando salir de uno de ellos lograste darte cuenta que en el centro de cada uno se encuentra una especie de bolsa redonda, quizas puedas hacer algo con ella pero parece arriesgado, que es lo que decides hacer?",
+        "choice": [
+            {
+                "id": "RJ1-1-1",
+                "dialogue":"Seguir esquivando hasta que decida detenerse",
+                "next":"JEFE1-6"
+            },
+            {
+                "id": "RJ1-1-2",
+                "dialogue":"Intentar disparar al objeto dentro del tornado",
+                "next":"JEFE1-7"
+            }
+        ]
+    },
+    {
+        "id": "JEFE1-6",
+        "name": "Narrador",
+        "dialogue": "Preferiste no arriesgarte por algo tan leve, sin embargo, los tornados comenzaron a acumularse uno tras otro hasta que todo el campo estaba repleto de ellos, no había por donde moverse y cada segundo que pasaba eran más heridas recibidas, hasta que no aguantaste más el daño sufrido y el fuerte viento de los tornados provocaron que salieras volando fuera de la caverna, cayendo en medio del océano sin manera de salir.",
+        "next": "Yes"
+    },
+    {
+        "id": "JEFE1-7",
+        "name": "Narrador",
+        "dialogue": "Una vez estabas fuera del alcance de los tornados, apuntaste al centro de uno de ellos y disparaste al objeto misterioso, el cual una vez destruido convirtió el tornado de tinta enemiga en una rafaga de aire ascendente, el cual aprovechaste para elevarte y atacar al jefe salmonido.",
+        "next": "JEFE1-8"
+    },
+    {
+        "id": "JEFE1-8",
+        "name": "Narrador",
+        "dialogue": "De repente, el jefe batió sus alas con fuerza y se elevó a lo alto de la caverna para justo después caer en picada y recorrer toda la superficie de la isla, dejando caer una especie de bombas brillantes a lo largo de la isla, fue entonces cuando tu:",
+        "choice": [
+            {
+                "id": "RJ1-2-1",
+                "dialogue":"Buscaste un lugar para protegerte",
+                "next":"JEFE1-10"
+            },
+            {
+                "id": "RJ1-2-2",
+                "dialogue":"Intentaste desactivar las bombas cercanas",
+                "next":"JEFE1-9"
+            }
+        ]
+    },
+        {
+            "id": "JEFE1-9",
+            "name": "Narrador",
+            "dialogue": "Confiando en tus habilidades de mecánico decidiste intentar desactivar una de las bombas cercanas, sin embargo luego de un momento intentando te diste cuenta que no había manera, esos explosivos no eran como alguna de las máquinas con las que sueles trabajar, de hecho, parecían más una especie de fruta. Fue entonces que la bomba comenzó a parpadear y sospechando lo que estaba a punto de pasar intentaste huir, pero era demasiado tarde y la explosion logró alcanzarte, dejándote gravemente dañado",
+            "next": "Yes"
+        },
+        {
+            "id": "JEFE1-10",
+            "name": "Narrador",
+            "dialogue": "Viendo que eran demasiadas bombas y desconocias el rango de las explosiones la mejor opción era resguardarse. Megan encontró una pequeña cobertura con uno de los restos del barco pirata en donde ambos pudieron esconderse. Una vez que las bombas explotaron y estaban libres de peligro, ambos siguieron atacando al jefe salmonido",
+            "next": "JEFE1-11"
+        },
+    {
+        "id": "JEFE1-11",
+        "name": "Narrador",
+        "dialogue": "La pelea continuó hasta el punto que el daño que le habían hecho al jefe salmonido parecía comenzar a hacer efecto, sin embargo, de pronto el jefe comenzo a crear un escudo de viento a su alrededor, parece demasiado resistente como para atacarlo directamente...",
+        "choice": [
+            {
+                "id": "RJ1-3-1",
+                "dialogue":"Utilizar el taladro del robot para destruir el escudo",
+                "next":"JEFE1-13",
+                "requirement": ["RI2-1-2"]
+            },
+            {
+                "id": "RJ1-3-2",
+                "dialogue":"Subir a lo alto del barco para buscar un punto débil",
+                "next":"JEFE1-12"
+            }
+        ]
+    },
+    {
+        "id": "JEFE1-12",
+        "name": "Narrador",
+        "dialogue": "Buscando una oportinudad para pasar la barrera decidiste subir a la parte más alta del barco, sin embargo, mientras más alto subias más fuerte se volvían las rafagas del viento, hasta el punto en que una de ellas te hizo resbalar del barco, lo que provocó que cayeras directo al agua y quedaras fuera de combate",
+        "next": "Yes"
+    },
+    {
+        "id": "JEFE1-13",
+        "name": "Narrador",
+        "dialogue": "Con ayuda de Megan se les ocurrió usar el taladro del robot para romper la barrera. Entonces el robot salió disparado directo al tornado que rodeaba al jefe, atravezandolo con un fuerte impacto y dejando al jefe salmonido aturdido en el suelo",
+        "next": "JEFE1-14"
+    },
+    {
+        "id": "JEFE1-14",
+        "name": "Narrador",
+        "dialogue": "Entonces, aprovechando el momento, Megan decidió usar su hablidad especial, comenzó a brillar y llamó al campo de combate a su Megalodón, subió a él y con una alocada emoción realizó una fuerte embestida en contra del jefe, lo que provocó que este terminara explotando.",
+        "next": "JEFE1-15"
+    },
+    {
+        "id": "JEFE1-15",
+        "name": "Narrador",
+        "dialogue": "Una vez que derrotaron al jefe, se dieron cuenta que este habia dejado una especie de artefacto con forma de balanza, el cual al inspeccionarlo comenzó a brillar, lo que sorprendentemente provocó que el robot se activara y comenzara a emitir una misteriosa canción",
+        "next": "JEFE1-16"
+    },
+    {
+        "id": "JEFE1-16",
+        "name": "Megan",
+        "dialogue": "Esa canción... es la cancion de mi clan",
+        "next": "JEFE1-17"
+    },
+    {
+        "id": "JEFE1-17",
+        "name": "Narrador",
+        "dialogue": "Megan comenzó a bailar al ritmo de la melodía que salía del robot, sus pasos de baile eran hermosos, prácticamente hipnóticos. Fue entonces cuando a mitad de su baile, el artefacto comenzó a emitir una especie de holograma que permitía ver un panorama estelar",
+        "next": "JEFE1-18"
+    },
+    {
+        "id": "JEFE1-18",
+        "name": "Megan",
+        "dialogue": "Es precioso, aunque es demasiado grande y pesado para llevarlo con nosotros, quizá podríamos promocionarlo como experiencia y cobrar la entrada... Sea como sea, es momento de regresar a la base flotante.",
+        "next": "-----"
     }
 ]

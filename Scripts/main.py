@@ -15,7 +15,7 @@ curren_dial: Dialogue | None = None
 #Objeto para guardar la memoria
 memoria = Memoria()
 #Opciones correctas para los puntos
-opcionesPuntos = [ "RES-3-2" ]
+opcionesPuntos = [ "RINT-5-1", "RINT-6-1", "RINT-7-2", "RINT-8-1", "RINT-9-2", "RINT-M-1", "RINT-A-2", "RINT-R-1", "RINT-10-1", "RINT-11-1" ]
 
 def regular_dialogue(stdscr: window) -> str | None:
     global attributes
