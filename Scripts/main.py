@@ -45,15 +45,20 @@ def set_character_attr(stdscr: window) -> None:
     
     attributes['talking'] = curses.color_pair(pair_color)
 
-def get_speaker(stdscr: window, nombre: str) -> None:
+def get_speaker(stdscr: window) -> None:
     set_character_attr(stdscr)
+
+    nombre: str = memoria.get_nombre()
+    miembroSurimi: str = memoria.get_nombre()
      
     left_line: str = "-----"
     right_line: str = "-" * (t_width - len(current_dial.name.replace('*nombreJugador*', nombre)) - 2 - len(left_line))
 
-    stdscr.addstr(left_line)
-    stdscr.addstr(f" {current_dial.name.replace('*nombreJugador*', nombre).encode('latin1').decode('utf8')} ", attributes["talking"])
-    stdscr.addstr(right_line + '\n')
+    stdscr.addstr(0,0,left_line)
+    stdscr.addstr(0,len(left_line),f" {current_dial.name.replace('*nombreJugador*', nombre).encode('latin1').decode('utf8')} ", attributes["talking"])
+    stdscr.addstr(0,len(left_line) + len(current_dial.name.replace('*nombreJugador*', nombre)) + 2,right_line + '\n')
+
+    stdscr.addstr(2,0,f"{current_dial.text.replace('*nombreJugador*', nombre).replace('*miembroSurimi*', nombre).encode('latin1').decode('utf8')}\n\n", curses.A_UNDERLINE) # Header Choice
 
 # -- FUNCIONES PARA MOSTRAR DIALOGOS --
 def regular_dialogue(stdscr: window) -> str | None:
@@ -69,14 +74,13 @@ def regular_dialogue(stdscr: window) -> str | None:
     
     init_h: int = t_height - 2
     init_w: int = t_width - len(continue_text)
-    nombre: str = memoria.get_nombre()
+    
     c = 0  # last character read
     
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
         stdscr.erase() # Empties the Terminal
-        get_speaker(stdscr, nombre)
-        stdscr.addstr(f"{current_dial.text.replace('*nombreJugador*', nombre).encode('latin1').decode('utf8')}\n\n", curses.A_UNDERLINE) # Header Choice
+        get_speaker(stdscr)
         
         stdscr.addstr(init_h,init_w,continue_text, attributes["highlighted"])
         c = stdscr.getch()
@@ -97,7 +101,8 @@ def regular_dialogue(stdscr: window) -> str | None:
   
 def choice_dialogue(stdscr: window) -> str | None:
     global attributes, continuar, current_dial
-    nombre = memoria.get_nombre()
+
+    nombre: str = memoria.get_nombre()
 
     if current_dial is None:
         continuar = False
@@ -131,12 +136,8 @@ def choice_dialogue(stdscr: window) -> str | None:
     #while c != 10:
     while True:
         stdscr.erase() # Empties the Terminal
-        #stdscr.addstr(f"{current_dial.name}\n")
-        #stdscr.addstr(f"{current_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
-        get_speaker(stdscr, nombre)
-        stdscr.addstr(f"{current_dial.text.replace('*nombreJugador*', nombre).encode('latin1').decode('utf8')}\n\n", curses.A_UNDERLINE) # Header Choice
-                
-
+        get_speaker(stdscr)
+        
         # Prints the options
         for i in range(len(options)):
             if not disponibles[i]:
