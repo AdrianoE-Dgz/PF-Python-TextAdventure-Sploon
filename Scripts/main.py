@@ -15,7 +15,7 @@ current_dial: Dialogue | None = None
 #Objeto para guardar la memoria
 memoria = Memoria()
 #Opciones correctas para los puntos
-opcionesPuntos = [ "RES-3-2" ]
+opcionesPuntos = [ "RINT-5-1", "RINT-6-1", "RINT-7-2", "RINT-8-1", "RINT-9-2", "RINT-M-1", "RINT-A-2", "RINT-R-1", "RINT-10-1", "RINT-11-1" ]
 t_width: int = 0
 t_height: int = 0
 
@@ -39,14 +39,16 @@ def regular_dialogue(stdscr: window) -> str | None:
     continue_text: str = "Presiona Enter para Continuar"
     init_h: int = t_height - 2
     init_w: int = t_width - len(continue_text)
-    
+    nombre = memoria.get_nombre()
     c = 0  # last character read
 
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
         stdscr.erase() # Empties the Terminal
-        stdscr.addstr(f"{current_dial.name}\n")
-        stdscr.addstr(f"{current_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
+        #stdscr.addstr(f"{curren_dial.name}\n")
+        #stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
+        stdscr.addstr(f"{curren_dial.name.replace('*nombreJugador*', nombre)}\n")
+        stdscr.addstr(f"{curren_dial.text.replace('*nombreJugador*', nombre)}\n\n", curses.A_UNDERLINE) # Header Choice
         
         stdscr.addstr(init_h,init_w,continue_text, attributes["highlighted"])
         c = stdscr.getch()
@@ -67,6 +69,7 @@ def regular_dialogue(stdscr: window) -> str | None:
   
 def choice_dialogue(stdscr: window) -> str | None:
     global attributes, continuar, current_dial
+    nombre = memoria.get_nombre()
 
     if current_dial is None:
         continuar = False
@@ -100,9 +103,12 @@ def choice_dialogue(stdscr: window) -> str | None:
     #while c != 10:
     while True:
         stdscr.erase() # Empties the Terminal
-        stdscr.addstr(f"{current_dial.name}\n")
-        stdscr.addstr(f"{current_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
-        
+        #stdscr.addstr(f"{curren_dial.name}\n")
+        #stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
+        stdscr.addstr(f"{curren_dial.name.replace('*nombreJugador*', nombre)}\n")
+        stdscr.addstr(f"{curren_dial.text.replace('*nombreJugador*', nombre)}\n\n", curses.A_UNDERLINE) # Header Choice
+                
+
         # Prints the options
         for i in range(len(options)):
             if not disponibles[i]:
@@ -114,7 +120,8 @@ def choice_dialogue(stdscr: window) -> str | None:
             stdscr.addstr("   ", attr)
 
             #Agrega la etiqueta a las opciones bloqueadas
-            texto = options[i].text
+            #texto = options[i].text
+            texto = options[i].text.replace('*nombreJugador*', nombre)
             if not disponibles[i]:
                 texto = texto + " [BLOQUEADA]"
             stdscr.addstr(f"{texto}" + '\n', attr)
@@ -180,7 +187,32 @@ def filtrar_opciones_por_puntos(opciones: list[Choice]) -> list[Choice]:
     #    return opciones_disponibles
 
     return [opcion for opcion in opciones if opcion.puntuacionMinima is None]
-  
+
+def pantalla_inicio(stdscr: window) -> str:
+    curses.curs_set(True)
+    stdscr.clear()  
+    alto, ancho = stdscr.getmaxyx()
+    titulo = "SPOON"
+    mensaje = "Introduce tu nombre: "
+
+    stdscr.addnstr(alto // 2 - 2, (ancho - len(titulo)) // 2, titulo, attributes["highlighted"])
+    stdscr.addstr(alto // 2 + 2, (ancho - len(mensaje)) // 2, mensaje)
+    stdscr.refresh()
+    curses.echo()
+    valido = False
+    while not valido:
+        nombre = stdscr.getstr(alto // 2 + 3, (ancho - 30) // 2, 30).decode("utf-8").strip()
+        if any(letra.isalpha() for letra in nombre):
+            valido = True
+        else:
+            stdscr.move(alto // 2 + 3, 0)
+            stdscr.clrtoeol()
+            stdscr.addstr(alto // 2 + 4, (ancho -25) // 2, "Ingresa un nombre valido")
+            stdscr.refresh()
+            stdscr.move(alto//2 + 3, (ancho - 30) // 2)
+    curses.noecho()
+    curses.curs_set(False)
+    return nombre
 
 # -- FUNCION PRINCIPAL DEL JUEGO --
 def main(stdscr: window):
@@ -210,6 +242,8 @@ def main(stdscr: window):
     # Apariencia cuando no está disponible
     curses.init_pair(3, curses.COLOR_RED, curses.COLOR_BLACK)
     attributes["disabled"] = ( curses.color_pair(3) )
+
+    memoria.set_nombre(pantalla_inicio(stdscr))
     
     # Aquí se ejecuta tal cual el juego
     while continuar:
