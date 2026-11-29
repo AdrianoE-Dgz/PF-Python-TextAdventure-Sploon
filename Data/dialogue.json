@@ -72,12 +72,12 @@
             {
                 "id": "RINT-2-1",
                 "dialogue":"Claro! Soy fan de su música",
-                "next":"INTRO-11"
+                "next":"INTRO-12"
             },
             {
                 "id": "RINT-2-2",
                 "dialogue":"El...qué?",
-                "next":"INTRO-12"
+                "next":"INTRO-11"
             }
         ]
     },

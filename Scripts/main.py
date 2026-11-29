@@ -26,8 +26,34 @@ def get_terminal_size(stdscr: window) -> None:
     t_height, t_width = stdscr.getmaxyx()
 
 def set_character_attr(stdscr: window) -> None:
-    # Aquí es para darle el estilo visual según el personaje qye está hablando
-    pass
+    # Aquí es para darle el estilo visual según el personaje que está hablando
+
+    hablador: str = current_dial.name
+    pair_color: int = 0
+
+    match hablador:
+        case "Angie":
+            pair_color = 4
+        case "Megan":
+            pair_color = 5
+        case "Rayan":
+            pair_color = 6
+        case "*nombreJugador*":
+            pair_color = 7
+        case _:
+            pair_color = 1
+    
+    attributes['talking'] = curses.color_pair(pair_color)
+
+def get_speaker(stdscr: window, nombre: str) -> None:
+    set_character_attr(stdscr)
+     
+    left_line: str = "-----"
+    right_line: str = "-" * (t_width - len(current_dial.name.replace('*nombreJugador*', nombre)) - 2 - len(left_line))
+
+    stdscr.addstr(left_line)
+    stdscr.addstr(f" {current_dial.name.replace('*nombreJugador*', nombre).encode('latin1').decode('utf8')} ", attributes["talking"])
+    stdscr.addstr(right_line + '\n')
 
 # -- FUNCIONES PARA MOSTRAR DIALOGOS --
 def regular_dialogue(stdscr: window) -> str | None:
@@ -37,18 +63,20 @@ def regular_dialogue(stdscr: window) -> str | None:
     
     # Texto de Continuar
     continue_text: str = "Presiona Enter para Continuar"
+
+    if next_dial == "Yes":
+        continue_text = "Fin"
+    
     init_h: int = t_height - 2
     init_w: int = t_width - len(continue_text)
-    nombre = memoria.get_nombre()
+    nombre: str = memoria.get_nombre()
     c = 0  # last character read
-
+    
     # While enter has NOT been pressed (makes a choice)
     while c != 10:
         stdscr.erase() # Empties the Terminal
-        #stdscr.addstr(f"{curren_dial.name}\n")
-        #stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
-        stdscr.addstr(f"{curren_dial.name.replace('*nombreJugador*', nombre)}\n")
-        stdscr.addstr(f"{curren_dial.text.replace('*nombreJugador*', nombre)}\n\n", curses.A_UNDERLINE) # Header Choice
+        get_speaker(stdscr, nombre)
+        stdscr.addstr(f"{current_dial.text.replace('*nombreJugador*', nombre).encode('latin1').decode('utf8')}\n\n", curses.A_UNDERLINE) # Header Choice
         
         stdscr.addstr(init_h,init_w,continue_text, attributes["highlighted"])
         c = stdscr.getch()
@@ -103,10 +131,10 @@ def choice_dialogue(stdscr: window) -> str | None:
     #while c != 10:
     while True:
         stdscr.erase() # Empties the Terminal
-        #stdscr.addstr(f"{curren_dial.name}\n")
-        #stdscr.addstr(f"{curren_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
-        stdscr.addstr(f"{curren_dial.name.replace('*nombreJugador*', nombre)}\n")
-        stdscr.addstr(f"{curren_dial.text.replace('*nombreJugador*', nombre)}\n\n", curses.A_UNDERLINE) # Header Choice
+        #stdscr.addstr(f"{current_dial.name}\n")
+        #stdscr.addstr(f"{current_dial.text}\n\n", curses.A_UNDERLINE) # Header Choice
+        get_speaker(stdscr, nombre)
+        stdscr.addstr(f"{current_dial.text.replace('*nombreJugador*', nombre).encode('latin1').decode('utf8')}\n\n", curses.A_UNDERLINE) # Header Choice
                 
 
         # Prints the options
@@ -124,7 +152,7 @@ def choice_dialogue(stdscr: window) -> str | None:
             texto = options[i].text.replace('*nombreJugador*', nombre)
             if not disponibles[i]:
                 texto = texto + " [BLOQUEADA]"
-            stdscr.addstr(f"{texto}" + '\n', attr)
+            stdscr.addstr(f"{texto.encode('latin1').decode('utf8')}" + '\n', attr)
         c = stdscr.getch()
         flushinp()
 
@@ -242,6 +270,12 @@ def main(stdscr: window):
     # Apariencia cuando no está disponible
     curses.init_pair(3, curses.COLOR_RED, curses.COLOR_BLACK)
     attributes["disabled"] = ( curses.color_pair(3) )
+
+    # Apariencia por personaje
+    curses.init_pair(4, curses.COLOR_BLACK, curses.COLOR_YELLOW)
+    curses.init_pair(5, curses.COLOR_BLACK, curses.COLOR_BLUE)
+    curses.init_pair(6, curses.COLOR_BLACK, curses.COLOR_CYAN)
+    curses.init_pair(7, curses.COLOR_BLACK, curses.COLOR_GREEN)
 
     memoria.set_nombre(pantalla_inicio(stdscr))
     
