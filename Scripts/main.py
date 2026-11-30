@@ -29,9 +29,9 @@ def set_character_attr(stdscr: window) -> None:
     # Aquí es para darle el estilo visual según el personaje que está hablando
     global memoria
 
-    miembroSurimi = memoria.get_nombre()
+    miembroSurimi = memoria.get_robot().strip()
     
-    hablador: str = current_dial.name
+    hablador: str = current_dial.name.strip()
 
     if hablador == "*miembroSurimi*":
         hablador = miembroSurimi
@@ -50,7 +50,7 @@ def set_character_attr(stdscr: window) -> None:
         case _:
             pair_color = 1
 
-    if hablador.find("nido") != -1:
+    if hablador.find("nido") != -1 or hablador == "???":
         pair_color = 8
     
     attributes['talking'] = curses.color_pair(pair_color)
@@ -115,7 +115,7 @@ def choice_dialogue(stdscr: window) -> str | None:
     global attributes, continuar, current_dial
 
     nombre: str = memoria.get_nombre()
-    miembroSurimi = memoria.get_nombre()
+    miembroSurimi: str = memoria.get_robot().strip()
 
     if current_dial is None:
         continuar = False
@@ -300,7 +300,7 @@ def main(stdscr: window):
     curses.init_pair(7, curses.COLOR_BLACK, curses.COLOR_GREEN)
     curses.init_pair(8, curses.COLOR_BLACK, curses.COLOR_RED)
 
-    memoria.set_nombre(pantalla_inicio(stdscr))
+    memoria.set_nombre(pantalla_inicio(stdscr).strip())
     
     # Aquí se ejecuta tal cual el juego
     while continuar:
