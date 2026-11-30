@@ -2016,8 +2016,8 @@
     },
     {
         "id": "TEMP-7",
-        "name": "Narrador",
-        "dialogue": "Megan tenía razón, si no consiguen la cantidad de dinero para saldar las deudas de Tintelia quien sabe que pueda pasar, no pueden perder ni un momento si es que quieren el dinero... y quieren regresar, claro.",
+        "name": "*nombreJugador*",
+        "dialogue": "Hmmm... Nuestra próxima misión...",
         "next": "TEMP-8"
     },
     {
