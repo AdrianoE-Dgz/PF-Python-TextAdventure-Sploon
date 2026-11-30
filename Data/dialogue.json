@@ -1368,7 +1368,7 @@
     {
         "id": "POST-JEFE1-2",
         "name": "Rayan",
-        "dialogue": "¡Ay! (¡Estuvieron geniales allá afuera!",
+        "dialogue": "¡Ay! (¡Estuvieron geniales allá afuera!)",
         "next": "POST-JEFE1-3"
     },
     {
@@ -1427,7 +1427,7 @@
     {
         "id": "POST-JEFE1-10",
         "name": "Rayan",
-        "dialogue": "¡Ay! ¿Ay? (¡Que bueno que estas aquí! Obtuvimos una nueva señal, ¿quieres ver?",
+        "dialogue": "¡Ay! ¿Ay? (¡Que bueno que estas aquí! Obtuvimos una nueva señal, ¿quieres ver?)",
         "next": "POST-JEFE1-11"
     },
     {
@@ -1446,7 +1446,7 @@
         "id": "POST-JEFE1-13",
         "name": "*nombreJugador*",
         "dialogue": "¿Voy a escoger esta vez...?",
-        "next": "POST-JEFE1-14"
+        "next": "POST-JEFE1-14-ROBOT-CHOICE"
     },
     {
         "id": "POST-JEFE1-14-ROBOT-CHOICE",

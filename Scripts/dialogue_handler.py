@@ -15,7 +15,7 @@ def load_dialogue_file():
     root: Path = Path(Path(__file__).parent).parent
     print(root)
     
-    with open(f"{root}\\Data\\dialogue.json", "r") as file:
+    with open(f"{root}\\Data\\dialogue.json", "r", encoding="latin1") as file:
         data: list[dict[str,str]] = json.load(file)
     
     for text in data:

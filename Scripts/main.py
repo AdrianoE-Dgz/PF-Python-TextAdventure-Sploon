@@ -30,7 +30,12 @@ def set_character_attr(stdscr: window) -> None:
     global memoria
 
     miembroSurimi = memoria.get_nombre()
-    hablador: str = current_dial.name.replace('*miembroSurimi*', miembroSurimi)
+    
+    hablador: str = current_dial.name
+
+    if hablador == "*miembroSurimi*":
+        hablador = miembroSurimi
+    
     pair_color: int = 0
 
     match hablador:
@@ -45,7 +50,7 @@ def set_character_attr(stdscr: window) -> None:
         case _:
             pair_color = 1
 
-    if hablador.find("ónido") != '-1':
+    if hablador.find("nido") != -1:
         pair_color = 8
     
     attributes['talking'] = curses.color_pair(pair_color)
@@ -110,6 +115,7 @@ def choice_dialogue(stdscr: window) -> str | None:
     global attributes, continuar, current_dial
 
     nombre: str = memoria.get_nombre()
+    miembroSurimi = memoria.get_nombre()
 
     if current_dial is None:
         continuar = False
@@ -157,7 +163,7 @@ def choice_dialogue(stdscr: window) -> str | None:
 
             #Agrega la etiqueta a las opciones bloqueadas
             #texto = options[i].text
-            texto = options[i].text.replace('*nombreJugador*', nombre)
+            texto = options[i].text.replace('*nombreJugador*', nombre).replace('*miembroSurimi*', miembroSurimi)
             if not disponibles[i]:
                 texto = texto + " [BLOQUEADA]"
             stdscr.addstr(f"{texto.encode('latin1').decode('utf8')}" + '\n', attr)
