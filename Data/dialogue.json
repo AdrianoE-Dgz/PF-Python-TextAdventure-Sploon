@@ -2469,7 +2469,7 @@
     {
         "id": "PAHA-12",
         "name": "Narrador",
-        "dialogue": "El primer montículo que encontraron se encontraba rodeado por salmónidos que parecían estar en platillos voladores.",
+        "dialogue": "El segundo montículo que encontraron se encontraba completamente salvaguardado por lo que parecían ser salmónidos en torres de cacerolas.",
         "choice": [
             {
                 "id": "PAHA-12-1",
@@ -2563,7 +2563,7 @@
     {
         "id": "PAHA-24",
         "name": "Narrador",
-        "dialogue": "El tercer montículo que encontraron parecía haber una pequeña colección de paraguas metálicos, fijándose más cerca pudieron ver como parecía asomarse un salmónido por debajo de ella.",
+        "dialogue": "El cuarto montículo que encontraron aparentaba estar sospechosamente solo.",
         "choice": [
             {
                 "id": "PAHA-24-1",
