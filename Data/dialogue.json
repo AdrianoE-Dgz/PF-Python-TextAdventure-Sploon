@@ -530,6 +530,12 @@
         "id": "INTRO-46",
         "name": "Megan",
         "dialogue": "Bueno... lo lamento, pero no pasaste la prueba. Gracias por participar pero nosotros te llamamos",
+        "next": "INTRO-46-A"
+    },
+    {
+        "id": "INTRO-46-A",
+        "name": "Narrador",
+        "dialogue": "Y con eso tus sueños de ser un piloto terminaron.",
         "next": "Yes"
     },
     {
@@ -1166,7 +1172,7 @@
             {
                 "id": "ISLA2-15",
                 "name": "Narrador",
-                "dialogue": "Cuando te esuchó, pudiste ver un aura brillante envolver a Angie, quien salió del robot y con ayuda de su flauta usó su técnica secreta con la cual llamó a su grupo de anguilas, las cuales comenzaron a caer con todas sus fuerzas a manera de lluvia, causando daño letal al lider en cada lugar en el que caían",
+                "dialogue": "Cuando te escuchó, pudiste ver un aura brillante envolver a Angie, quien salió del robot y con ayuda de su flauta usó su técnica secreta con la cual llamó a su grupo de anguilas, las cuales comenzaron a caer con todas sus fuerzas a manera de lluvia, causando daño letal al lider en cada lugar en el que caían",
                 "next": "ISLA2-18"
             },
             {
@@ -1358,6 +1364,129 @@
         "name": "Narrador",
         "dialogue": "Al retornar de la isla Rayan y Angie emocionados fueron a recibirlos.",
         "next": "POST-JEFE1-2"
+    },
+    {
+        "id": "POST-JEFE1-2",
+        "name": "Rayan",
+        "dialogue": "¡Ay! (¡Estuvieron geniales allá afuera!",
+        "next": "POST-JEFE1-3"
+    },
+    {
+        "id": "POST-JEFE1-3",
+        "name": "Angie",
+        "dialogue": "Hubiera querido ir... ¡Ey! ¡Pero ustedes no lo hicieron nada mal!",
+        "next": "POST-JEFE1-4"
+    },
+    {
+        "id": "POST-JEFE1-4",
+        "name": "Narrador",
+        "dialogue": "Megan y tú se asentaron rápidamente en el barco, cansados pero al menos lograron obtener algo nuevo de todo esto. Decidiste dejar que el Clan Surimi discutiera todas las tecnicidades de la situación mientras que tu te relajabas dentro de tu espacio.",
+        "next": "POST-JEFE1-5"
+    },
+    {
+        "id": "POST-JEFE1-5",
+        "name": "Narrador",
+        "dialogue": "Casi de manera subconsiente de camino ahí agarraste una bebida que se encontraba en uno de los espacios del barco pero, ¿en verdad tienes sed?",
+        "choice": [
+            {
+                "id": "POST-JEFE1-BEBER",
+                "dialogue": "Si, si lo agarré fue por algo",
+                "next": "POST-JEFE1-6"
+            },
+            {
+                "id": "POST-JEFE1-MANTENER",
+                "dialogue": "Sinceramente no",
+                "next": "POST-JEFE1-7"
+            }
+        ]
+    },
+    {
+        "id": "POST-JEFE1-6",
+        "name": "Narrador",
+        "dialogue": "Aprovechando este momento de relajación optaste por tomarte la bebida que habías agarrado, fue sumamente refrescante, definitivamente valió la pena.",
+        "next": "POST-JEFE1-8"
+    },
+    {
+        "id": "POST-JEFE1-7",
+        "name": "Narrador",
+        "dialogue": "No, no tenías mucha sed la verdad, le diste un sorbo pero definitivamente no te la podías acabar, aún así no vale la pena desaprovechar esto, entonces mejor decidiste guardarla en una cantimplora. Esperando que funcione en un futuro.",
+        "next": "POST-JEFE1-8"
+    },
+    {
+        "id": "POST-JEFE1-8",
+        "name": "Angie",
+        "dialogue": "¡Ey, *nombreJugador*, ocupamos que vengas acá!",
+        "next": "POST-JEFE1-9"
+    },
+    {
+        "id": "POST-JEFE1-9",
+        "name": "Narrador",
+        "dialogue": "Suspiraste, al menos pudiste relajarte un poco antes de regresar a la acción, cuando te reuniste con el Clan Surimi te diste cuenta que se encontraban analizando una nueva señal del robot, parece que ya tienen una nueva misión.",
+        "next": "POST-JEFE1-10"
+    },
+    {
+        "id": "POST-JEFE1-10",
+        "name": "Rayan",
+        "dialogue": "¡Ay! ¿Ay? (¡Que bueno que estas aquí! Obtuvimos una nueva señal, ¿quieres ver?",
+        "next": "POST-JEFE1-11"
+    },
+    {
+        "id": "POST-JEFE1-11",
+        "name": "Narrador",
+        "dialogue": "Al asomarte para ver lo que mostraba el robot te diste cuenta que la señal se encontraba más cerca de lo que esperabas, eso es bueno al menos, antes de que pudieras analizar más a fondo el contenido de la señal Angie habló.",
+        "next": "POST-JEFE1-12"
+    },
+    {
+        "id": "POST-JEFE1-12",
+        "name": "Angie",
+        "dialogue": "¿Genial, no? Bueno, ¿quién vas a escoger para que te acompañe?",
+        "next": "POST-JEFE1-13"
+    },
+    {
+        "id": "POST-JEFE1-13",
+        "name": "*nombreJugador*",
+        "dialogue": "¿Voy a escoger esta vez...?",
+        "next": "POST-JEFE1-14"
+    },
+    {
+        "id": "POST-JEFE1-14-ROBOT-CHOICE",
+        "name": "Angie",
+        "dialogue": "¡Sip! Decidimos que eres lo suficientemente capaz para seleccionar quien de nosotros te puede acompañar, entonces anda anda, ¡escoge!",
+        "choice": [
+            {
+                "id": "CROQ-ANGIE",
+                "dialogue":"Angie",
+                "next":"POST-JEFE1-ANGIE"
+            },
+            {
+                "id": "CROQ-MEGAN",
+                "dialogue":"Megan",
+                "next":"POST-JEFE1-MEGAN"
+            },
+            {
+                "id": "CROQ-RAYAN",
+                "dialogue":"Rayan",
+                "next":"POST-JEFE1-RAYAN"
+            }
+        ]
+    },
+    {
+        "id": "POST-JEFE1-ANGIE",
+        "name": "Angie",
+        "dialogue": "¡Wu huh ahora es mi turno!",
+        "next": "CROQ-1"
+    },
+    {
+        "id": "POST-JEFE1-MEGAN",
+        "name": "Megan",
+        "dialogue": "Veo que te gustó trabajar conmigo, venga, vamos.",
+        "next": "CROQ-1"
+    },
+    {
+        "id": "POST-JEFE1-RAYAN",
+        "name": "Rayan",
+        "dialogue": "¡Ay! (¡A sus ordenes, capitán!)",
+        "next": "CROQ-1"
     },
     {
         "id": "CROQ-1",
@@ -1721,7 +1850,7 @@
                 "id": "CROQ-11-1",
                 "dialogue":"Utilizar tu entorno",
                 "next":"CROQ-12"
-            }
+            },
             {
                 "id": "CROQ-11-2",
                 "dialogue":"Ataque especial con el Robot",
@@ -1811,7 +1940,7 @@
         "id": "CROQ-FAIL-6",
         "name": "Megan",
         "dialogue": "Bueno, no ganamos nada quedandonos aquí, hay que seguir explorando.",
-        "next": "TEMP-2"
+        "next": "TEMP-1"
     },
     {
         "id": "CROQ-SUCCESS-1",
@@ -1831,4 +1960,1195 @@
         "dialogue": "Antes de que siquiera pudieran discutirlo entre ustedes Angie ya se encontraba abriendo el cofre. Dentro de este había una gran cantidad de trozos de espiralita.",
         "next": "CROQ-SUCCESS-4"
     },
+    {
+        "id": "CROQ-SUCCESS-4",
+        "name": "Megan",
+        "dialogue": "¡Definitivamente esto nos va a ayudar!",
+        "next": "CROQ-SUCCESS-5"
+    },
+    {
+        "id": "CROQ-SUCCESS-5",
+        "name": "Rayan",
+        "dialogue": "¡Ay! (¡Que bueno!)",
+        "next": "CROQ-SUCCESS-6"
+    },
+    {
+        "id": "CROQ-SUCCESS-6",
+        "name": "Narrador",
+        "dialogue": "Parece que todo salió bien esta vez, con la mente en alto pueden enfocarse mejor en encontrar más tesoros.",
+        "next": "TEMP-1"
+    },
+    {
+        "id": "TEMP-1",
+        "name": "Narrador",
+        "dialogue": "En el momento justo el robot empezó a sonar señalando un nuevo lugar donde posiblemente pudiera haber un tesoro.",
+        "next": "TEMP-2"
+    },
+    {
+        "id": "TEMP-2",
+        "name": "Angie",
+        "dialogue": "¡Woah! Eso fue más rápido de lo que esperaba.",
+        "next": "TEMP-3"
+    },
+    {
+        "id": "TEMP-3",
+        "name": "Narrador",
+        "dialogue": "Angie fue la primera en reaccionar, comenzando a estirarse, lista para la siguiente gran aventura.",
+        "next": "TEMP-4"
+    },
+    {
+        "id": "TEMP-4",
+        "name": "Rayan",
+        "dialogue": "Ay... (Y yo que pensaba que podía relajarme un poco...)",
+        "next": "TEMP-5"
+    },
+    {
+        "id": "TEMP-5",
+        "name": "Megan",
+        "dialogue": "No actúes tan desanimado, Rayan, recuerda que esto lo estamos haciendo por Tintelia.",
+        "next": "TEMP-6"
+    },
+    {
+        "id": "TEMP-6",
+        "name": "Narrador",
+        "dialogue": "Megan tenía razón, si no consiguen la cantidad de dinero para saldar las deudas de Tintelia quien sabe que pueda pasar, no pueden perder ni un momento si es que quieren el dinero... y quieren regresar, claro.",
+        "next": "TEMP-7"
+    },
+    {
+        "id": "TEMP-7",
+        "name": "Narrador",
+        "dialogue": "Megan tenía razón, si no consiguen la cantidad de dinero para saldar las deudas de Tintelia quien sabe que pueda pasar, no pueden perder ni un momento si es que quieren el dinero... y quieren regresar, claro.",
+        "next": "TEMP-8"
+    },
+    {
+        "id": "TEMP-8",
+        "name": "Narrador",
+        "dialogue": "Megan pega con su abanico la palma de su mano.",
+        "next": "TEMP-9-ROBOT-CHOICE"
+    },
+    {
+        "id": "TEMP-9-ROBOT-CHOICE",
+        "name": "Megan",
+        "dialogue": "¡Bueno! ¿Quién va a ir contigo esta vez, *nombreJugador*?",
+        "choice": [
+            {
+                "id": "TEMP-ANGIE",
+                "dialogue":"Angie",
+                "next":"TEMP-10-ANGIE"
+            },
+            {
+                "id": "TEMP-MEGAN",
+                "dialogue":"Megan",
+                "next":"TEMP-10-MEGAN"
+            },
+            {
+                "id": "TEMP-RAYAN",
+                "dialogue":"Rayan",
+                "next":"TEMP-10-RAYAN"
+            }
+        ]
+    },
+    {
+        "id": "TEMP-10-ANGIE",
+        "name": "Angie",
+        "dialogue": "¡Gran elección, vamos por ese tesoro!",
+        "next": "TEMP-11"
+    },
+    {
+        "id": "TEMP-10-MEGAN",
+        "name": "Megan",
+        "dialogue": "Sabía que ibas a tomar la decisión correcta, vamos, ¡No hay tiempo que perder!",
+        "next": "TEMP-11"
+    },
+    {
+        "id": "TEMP-10-RAYAN",
+        "name": "Rayan",
+        "dialogue": "¡Ay! (¡En marcha!)",
+        "next": "TEMP-11"
+    },
+    {
+        "id": "TEMP-11",
+        "name": "Narrador",
+        "dialogue": "Con ayuda de la grúa tú y *miembroSurimi* llegaron rápido a donde mostraba la señal, a simple vista no había nada interesante alrededor.",
+        "next": "TEMP-12"
+    },
+    {
+        "id": "TEMP-12",
+        "name": "*nombreJugador*",
+        "dialogue": "Que extraño, debería haber algo por aquí.",
+        "next": "TEMP-13"
+    },
+    {
+        "id": "TEMP-13",
+        "name": "Narrador",
+        "dialogue": "Mientras que tu y *miembroSurimi* seguían buscaban en el area para intentar encontrar algo *miembroSurimi* se detuvo de pronto.",
+        "next": "TEMP-14"
+    },
+    {
+        "id": "TEMP-14",
+        "name": "*nombreJugador*",
+        "dialogue": "¿Qué pasó? ¿Encontraste algo?",
+        "next": "TEMP-15"
+    },
+    {
+        "id": "TEMP-15",
+        "name": "Narrador",
+        "dialogue": "Al acercarte al robot sentiste como el suelo era más delgado en esa parte y-",
+        "next": "TEMP-16"
+    },
+    {
+        "id": "TEMP-16",
+        "name": "*nombreJugador*",
+        "dialogue": "Oh no-",
+        "next": "TEMP-17"
+    },
+    {
+        "id": "TEMP-17",
+        "name": "Narrador",
+        "dialogue": "Antes de que pudieras reaccionar el suelo se desintegró, dejándote a ti y a *miembroSurimi* caer hasta lo más profundo de la caverna donde se habían parado. Al parecer a ninguno de ustedes se le ocurrió que el tesoro pudiera estar en una parte más profunda de esta isla.",
+        "choice": [
+            {
+                "id": "TEMP-17-1",
+                "dialogue":"Continuar...",
+                "next":"TEMP-18-ANGIE",
+                "requirement": ["TEMP-ANGIE"]
+            },
+            {
+                "id": "TEMP-17-2",
+                "dialogue":"Continuar...",
+                "next":"TEMP-18-MEGAN",
+                "requirement": ["TEMP-MEGAN"]
+            },
+            {
+                "id": "TEMP-17-3",
+                "dialogue":"Continuar...",
+                "next":"TEMP-18-RAYAN",
+                "requirement": ["TEMP-RAYAN"]
+            }
+        ]
+    },
+    {
+        "id": "TEMP-18-ANGIE",
+        "name": "Angie",
+        "dialogue": "¡Ey, despierta! ¿Te encuentras bien?",
+        "choice": [
+            {
+                "id": "TEMP-18-1",
+                "dialogue":"Estoy bien",
+                "next":"TEMP-OK-1"
+            },
+            {
+                "id": "TEMP-18-2",
+                "dialogue":"No estoy bien",
+                "next":"TEMP-BAD-1"
+            }
+        ]
+    },
+    {
+        "id": "TEMP-18-MEGAN",
+        "name": "Megan",
+        "dialogue": "Ugh mi cabeza... Arriba, arriba, no hay tiempo que perder- Oh espera, no te ves bien.",
+        "choice": [
+            {
+                "id": "TEMP-18-1",
+                "dialogue":"Estoy bien",
+                "next":"TEMP-OK-1"
+            },
+            {
+                "id": "TEMP-18-2",
+                "dialogue":"No estoy bien",
+                "next":"TEMP-BAD-1"
+            }
+        ]
+    },
+    {
+        "id": "TEMP-18-RAYAN",
+        "name": "Rayan",
+        "dialogue": "Ay... ¡¿Ay?!  (Oh no... ¡¿Oye, no te lastimaste?!)",
+        "choice": [
+            {
+                "id": "TEMP-18-1",
+                "dialogue":"Estoy bien",
+                "next":"TEMP-OK-1"
+            },
+            {
+                "id": "TEMP-18-2",
+                "dialogue":"No estoy bien",
+                "next":"TEMP-BAD-1"
+            }
+        ]
+    },
+    {
+        "id": "TEMP-OK-1",
+        "name": "*nombreJugador*",
+        "dialogue": "Me encuentro bien...",
+        "next": "TEMP-OK-2"
+    },
+    {
+        "id": "TEMP-OK-2",
+        "name": "Narrador",
+        "dialogue": "Apoyándote en una roca cercana lograste pararte, con dificultad pero lo hiciste, sentiste como uno de tus hombros dolía moverlo pero no hay mucho tiempo para pensar en eso, tomando tu lanzatintas en mano empezaste a intentar analizar tu nuevo entorno.",
+        "next": "TEMP-19"
+    },
+    {
+        "id": "TEMP-BAD-1",
+        "name": "*nombreJugador*",
+        "dialogue": "La verdad, creo que si me lastimé algo...",
+        "next": "TEMP-BAD-2"
+    },
+    {
+        "id": "TEMP-BAD-2",
+        "name": "Narrador",
+        "dialogue": "Al escuchar esto *miembroSurimi* salió del robot acercándose a ti.",
+        "choice": [
+            {
+                "id": "TEMP-BAD-2-1",
+                "dialogue":"Continuar...",
+                "next":"TEMP-BAD-ANGIE-1",
+                "requirement": ["TEMP-ANGIE"]
+            },
+            {
+                "id": "TEMP-BAD-2-2",
+                "dialogue":"Continuar...",
+                "next":"TEMP-BAD-MEGAN-1",
+                "requirement": ["TEMP-MEGAN"]
+            },
+            {
+                "id": "TEMP-BAD-2-3",
+                "dialogue":"Continuar...",
+                "next":"TEMP-BAD-RAYAN-1",
+                "requirement": ["TEMP-RAYAN"]
+            }
+        ]
+    },
+    {
+        "id": "TEMP-BAD-ANGIE-1",
+        "name": "Angie",
+        "dialogue": "Deja Te ayudo.",
+        "next": "TEMP-BAD-ANGIE-2"
+    },
+    {
+        "id": "TEMP-BAD-ANGIE-2",
+        "name": "Narrador",
+        "dialogue": "Angie extendió su mano hacia ti, y sin pensarlo dos veces la sostuviste, con un buen jalón te levanta devuelta a tus pies, el jalón si hizo que te doliera tu hombro provocando que jadearas.",
+        "next": "TEMP-BAD-ANGIE-3"
+    },
+    {
+        "id": "TEMP-BAD-ANGIE-3",
+        "name": "Angie",
+        "dialogue": "¡Agh! No jalé muy fuerte, ¿verdad?",
+        "next": "TEMP-BAD-ANGIE-4"
+    },
+    {
+        "id": "TEMP-BAD-ANGIE-4",
+        "name": "Narrador",
+        "dialogue": "Tu simplemente negaste con la cabeza, sosteniendo tu lanzatintas, Angie viendo que ya te encontrabas mejor regresó al robot.",
+        "next": "TEMP-19"
+    },
+    {
+        "id": "TEMP-BAD-MEGAN-1",
+        "name": "Megan",
+        "dialogue": "Ven, toma mi mano.",
+        "next": "TEMP-BAD-MEGAN-2"
+    },
+    {
+        "id": "TEMP-BAD-MEGAN-2",
+        "name": "Narrador",
+        "dialogue": "Megan extendió su mano, y sin pensarlo dos veces la sostuviste, tan cuidadosa como siempre te apoyó hasta que tu mismo fueras capaz de ponerte de pie.",
+        "next": "TEMP-BAD-MEGAN-3"
+    },
+    {
+        "id": "TEMP-BAD-MEGAN-3",
+        "name": "*nombreJugador*",
+        "dialogue": "GraciaUGH-",
+        "next": "TEMP-BAD-MEGAN-4"
+    },
+    {
+        "id": "TEMP-BAD-MEGAN-4",
+        "name": "Narrador",
+        "dialogue": "Cuando intentaste darle un pulgar arriba sentiste como empezó a doler tu hombro. Megan intentó acercarse para examinarlo pero la detuviste, sacando tu lanzatintas, no tenían tiempo que perder después de todo. Con eso Megan regresó al robot.",
+        "next": "TEMP-19"
+    },
+    {
+        "id": "TEMP-BAD-RAYAN-1",
+        "name": "Rayan",
+        "dialogue": "Ay. (Arriba, tu puedes.)",
+        "next": "TEMP-BAD-RAYAN-2"
+    },
+    {
+        "id": "TEMP-BAD-RAYAN-2",
+        "name": "Narrador",
+        "dialogue": "Rayan intentó ayudarte a parar con sus aletas, con un poco de esfuerzo entre ambos lo lograron aunque fuera apenas. Eso si mientras que te estaba ayudando a levantarte sentiste cómo te estaba doliendo el hombro.",
+        "next": "TEMP-BAD-RAYAN-3"
+    },
+    {
+        "id": "TEMP-BAD-RAYAN-3",
+        "name": "Rayan",
+        "dialogue": "Ay... (Perdón, hice lo que pude...)",
+        "next": "TEMP-BAD-RAYAN-4"
+    },
+    {
+        "id": "TEMP-BAD-RAYAN-4",
+        "name": "Narrador",
+        "dialogue": "Asentiste con la cabeza intentando calmar los nervios de Rayan, sacaste tu lanzatintas listo para investigar el lugar, Rayan regresó al robot un poco apenado.",
+        "next": "TEMP-19"
+    },
+    {
+        "id": "TEMP-BAD-ANGIE-1",
+        "name": "Angie",
+        "dialogue": "Deja Te ayudo.",
+        "next": "TEMP-BAD-ANGIE-2"
+    },
+    {
+        "id": "TEMP-BAD-ANGIE-2",
+        "name": "Narrador",
+        "dialogue": "Angie extendió su mano hacia ti, y sin pensarlo dos veces la sostuviste, con un buen jalón te levanta devuelta a tus pies, el jalón si hizo que te doliera tu hombro provocando que jadearas.",
+        "next": "TEMP-BAD-ANGIE-3"
+    },
+    {
+        "id": "TEMP-BAD-ANGIE-3",
+        "name": "Angie",
+        "dialogue": "¡Agh! No jalé muy fuerte, ¿verdad?",
+        "next": "TEMP-BAD-ANGIE-4"
+    },
+    {
+        "id": "TEMP-19",
+        "name": "Narrador",
+        "dialogue": "Observando alrededor te diste cuenta que en el centro de la plataforma se encontraba una pequeña escotilla. Decidiste acercarte lentamente hacia ella pero cuando lo hiciste.",
+        "next": "TEMP-20"
+    },
+    {
+        "id": "TEMP-20",
+        "name": "Gran Salmónido",
+        "dialogue": "¡OUGH!",
+        "next": "TEMP-21"
+    },
+    {
+        "id": "TEMP-21",
+        "name": "Narrador",
+        "dialogue": "Al escuchar esto *miembroSurimi* salió del robot acercándose a ti.",
+        "choice": [
+            {
+                "id": "TEMP-21-FAIL",
+                "dialogue":"Intentar cerrar la escotilla",
+                "next":"TEMP-FAIL-1"
+            },
+            {
+                "id": "TEMP-21-SUCCESS",
+                "dialogue":"Eliminar al salmónido",
+                "next":"TEMP-SUCCESS"
+            }
+        ]
+    },
+    {
+        "id": "TEMP-FAIL-1",
+        "name": "Narrador",
+        "dialogue": "Intentaste escurrirte para cerrar la escotilla, de milagro llegaste hacia ella pero al intentar cerrarla tu hombro te traicionó, tu mano se resbaló de la compuerta causando que cayeras directamente en el corro de tinta saliendo disparado fuera de la caverna.",
+        "next": "TEMP-FAIL-2"
+    },
+    {
+        "id": "TEMP-FAIL-2",
+        "name": "Narrador",
+        "dialogue": "Tu aterrizaje no fue el más afortunado pero no moriste al menos, después de unos minutos *miembroSurimi* logró salir de la caverna y decidieron mejor retornar a su guarida.",
+        "next": "PAHA-1"
+    },
+    {
+        "id": "TEMP-SUCCESS",
+        "name": "Narrador",
+        "dialogue": "Con un poco de esfuerzo y principalmente suerte entre ustedes pudieron deshacerse del salmónido, esto pareció ser suficiente para que el tesoro que buscaban saliera de la escotilla, abriendolo encontraron una gema de espiralita inmensa. Ya satisfechos decidieron regresar a su guarida.",
+        "next": "PAHA-1"
+    },
+    {
+        "id": "PAHA-1",
+        "name": "Narrador",
+        "dialogue": "Antes de que siquiera pudieran retornar a su guarida el robot recibió una nueva señal. De hecho, muchas nuevas señales, demasiadas señales incluso.",
+        "next": "PAHA-2"
+    },
+    {
+        "id": "PAHA-2",
+        "name": "Narrador",
+        "dialogue": "Al escuchar esto *miembroSurimi* salió del robot acercándose a ti.",
+        "choice": [
+            {
+                "id": "PAHA-2-1",
+                "dialogue":"Continuar...",
+                "next":"PAHA-3-ANGIE",
+                "requirement": ["TEMP-ANGIE"]
+            },
+            {
+                "id": "PAHA-2-2",
+                "dialogue":"Continuar...",
+                "next":"PAHA-3-MEGAN",
+                "requirement": ["TEMP-MEGAN"]
+            },
+            {
+                "id": "PAHA-2-3",
+                "dialogue":"Continuar...",
+                "next":"PAHA-3-RAYAN",
+                "requirement": ["TEMP-RAYAN"]
+            }
+        ]
+    },
+    {
+        "id": "PAHA-3-ANGIE",
+        "name": "Angie",
+        "dialogue": "¡WOAH ES ENORME!",
+        "next": "PAHA-4"
+    },
+    {
+        "id": "PAHA-3-MEGAN",
+        "name": "Megan",
+        "dialogue": "¡Mira, mira, con esto podremos saldar la deuda de un mes completo!",
+        "next": "PAHA-4"
+    },
+    {
+        "id": "PAHA-3-RAYAN",
+        "name": "Rayan",
+        "dialogue": "¡Ay! (¡Mira esa piedra!)",
+        "next": "PAHA-4"
+    },
+    {
+        "id": "PAHA-4",
+        "name": "Narrador",
+        "dialogue": "Había un montículo enorme de Espiralita en el centro de esa sección de la isla. Más grande que cualquier otro que han visto.",
+        "next": "PAHA-5"
+    },
+    {
+        "id": "PAHA-5",
+        "name": "*nombreJugador*",
+        "dialogue": "Creo que ocuparemos un poco de potencia extra para poder escarbarla, vamos.",
+        "next": "PAHA-6"
+    },
+    {
+        "id": "PAHA-6",
+        "name": "Narrador",
+        "dialogue": "Con eso empezaron a explorar las otras señales, si derrotamos a los suficientes salmónidos seguramente podrán romper ese montículo, pero al menos también conseguirán un poco de espiralita, ¿verdad?",
+        "next": "PAHA-7"
+    },
+    {
+        "id": "PAHA-7",
+        "name": "Narrador",
+        "dialogue": "El primer montículo que encontraron se encontraba rodeado por salmónidos que parecían estar en platillos voladores.",
+        "choice": [
+            {
+                "id": "PAHA-7-1",
+                "dialogue":"Usar el robot",
+                "next":"PAHA-8"
+            },
+            {
+                "id": "PAHA-7-2",
+                "dialogue":"Usar tu lanzatintas contra ellos",
+                "next":"PAHA-10"
+            }
+        ]
+    },
+    {
+        "id": "PAHA-8",
+        "name": "Narrador",
+        "dialogue": "Volteaste a ver a el robot, *miembroSurimi* lentamente entendiendo la idea que tenías pensado hacer. Te posicionaste encima del robot y con el accionar de un botón te mandó volando por encima de los platillos.",
+        "next": "PAHA-9"
+    },
+    {
+        "id": "PAHA-9",
+        "name": "Narrador",
+        "dialogue": "Con un poco de esfuerzo pudiste aterrizar en uno y rápidamente te deshiciste de cada uno de ellos, dejando vía libre para que el robot pudiera taladrar el montículo.",
+        "next": "PAHA-12"
+    },
+    {
+        "id": "PAHA-10",
+        "name": "Narrador",
+        "dialogue": "Al intentar dispararles simplemente con tu lanzatintas te diste cuenta que no podías alcanzar a pegarle encima de los platillos, haciendo imposible que pudieras eliminar a los salmónidos.",
+        "next": "PAHA-11"
+    },
+    {
+        "id": "PAHA-11",
+        "name": "Narrador",
+        "dialogue": "Decidiste acercarte más para intentar al menos golpear a uno si te encontrabas más cerca, lamentablemente en el momento que lo hiciste uno de los platillos intentó aplastarte, muy apenas lograste esquivarlo pero definitivamente este montículo está mejor ya darlo por perdido.",
+        "next": "PAHA-12"
+    },
+    {
+        "id": "PAHA-12",
+        "name": "Narrador",
+        "dialogue": "El primer montículo que encontraron se encontraba rodeado por salmónidos que parecían estar en platillos voladores.",
+        "choice": [
+            {
+                "id": "PAHA-12-1",
+                "dialogue":"Intentar empujar las torres una encima de las otras",
+                "next":"PAHA-13"
+            },
+            {
+                "id": "PAHA-12-2",
+                "dialogue":"Disparar a la parte superior de las cacerolas",
+                "next":"PAHA-15"
+            }
+        ]
+    },
+    {
+        "id": "PAHA-13",
+        "name": "Narrador",
+        "dialogue": "Aunque pareciera ridículo pensaste que posiblemente pudieras empujar las torres una encima de otras para intentar deshacerte de ellas de una movida, como si fuera domino.",
+        "next": "PAHA-14"
+    },
+    {
+        "id": "PAHA-14",
+        "name": "Narrador",
+        "dialogue": "Al acercarte a ellas muy apenas pudiste evadir el sin fin de disparos que iban a tu dirección y con un golpe decisivo fuiste capaz de empujar una torre y de ahí fueron cayendo una en una hasta que quedó el area libre para recolectar el montículo.",
+        "next": "PAHA-18"
+    },
+    {
+        "id": "PAHA-15",
+        "name": "Narrador",
+        "dialogue": "Si donde se encuentran los salmónidos es la parte superior, seguramente si les disparas directamente pudieras eliminarlos sin problemas.",
+        "next": "PAHA-16"
+    },
+    {
+        "id": "PAHA-16",
+        "name": "Narrador",
+        "dialogue": "Algo que fallaste en considerar fue que quienes tenían la mayor chance de disparar eran ellos, no tú, apenas levantaste to lanzatintas ellos dispararon primero desarmándote.",
+        "next": "PAHA-17"
+    },
+    {
+        "id": "PAHA-17",
+        "name": "Narrador",
+        "dialogue": "Muy apenas pudiste sostener devuelta tu lanzatintas para poder huir de ahí.",
+        "next": "PAHA-18"
+    },
+    {
+        "id": "PAHA-18",
+        "name": "Narrador",
+        "dialogue": "El tercer montículo que encontraron parecía haber una pequeña colección de paraguas metálicos, fijándose más cerca pudieron ver como parecía asomarse un salmónido por debajo de ella.",
+        "choice": [
+            {
+                "id": "PAHA-18-1",
+                "dialogue":"Esperar a que se asomen y atacar",
+                "next":"PAHA-19"
+            },
+            {
+                "id": "PAHA-18-2",
+                "dialogue":"Golpear a los paraguas muy fuerte",
+                "next":"PAHA-20"
+            }
+        ]
+    },
+    {
+        "id": "PAHA-19",
+        "name": "Narrador",
+        "dialogue": "Estuvieron ahí tú y *miembroSurimi* un buen rato intentando esperar a que se asomaran, cada uno de ustedes decidió encargarse de una parte de ellos. Con su trabajo en conjunto lograron limpiar el área para poder obtener el montículo.",
+        "next": "PAHA-24"
+    },
+    {
+        "id": "PAHA-20",
+        "name": "Narrador",
+        "dialogue": "Esto seguramente no iba a funcionar pero qué perdían en intentarlo, ¿no?",
+        "next": "PAHA-21"
+    },
+    {
+        "id": "PAHA-21",
+        "name": "Narrador",
+        "dialogue": "Te acercaste cuidadosamente a uno de los paraguas y usando una piedra que se encontraba cerca lo golpeaste lo más fuerte que pudieras. Por supuesto, lo único que hizo fue que se asustaran, levantando el paraguas, saltando y dejando caer un explosivo.",
+        "next": "PAHA-22"
+    },
+    {
+        "id": "PAHA-22",
+        "name": "*nombreJugador*",
+        "dialogue": "Agh- No puede ser-",
+        "next": "PAHA-23"
+    },
+    {
+        "id": "PAHA-23",
+        "name": "Narrador",
+        "dialogue": "Cada uno de los paraguas empezó a hacer lo mismo y cuando explotaron fueron al cielo causando una lluvia torrencial en esa área, será mejor irse antes de que la lluvia los disuelva.",
+        "next": "PAHA-24"
+    },
+    {
+        "id": "PAHA-24",
+        "name": "Narrador",
+        "dialogue": "El tercer montículo que encontraron parecía haber una pequeña colección de paraguas metálicos, fijándose más cerca pudieron ver como parecía asomarse un salmónido por debajo de ella.",
+        "choice": [
+            {
+                "id": "PAHA-24-1",
+                "dialogue":"Correr hacia el montículo",
+                "next":"PAHA-25"
+            },
+            {
+                "id": "PAHA-24-2",
+                "dialogue":"Lanzar un gadget por si las dudas",
+                "next":"PAHA-27"
+            }
+        ]
+    },
+    {
+        "id": "PAHA-25",
+        "name": "Narrador",
+        "dialogue": "Cuando intentaste correr al montículo no esperabas que te fuera a emboscar un grupo de salmónidos, mucho peor, un grupo de salmónidos explosivos, apenas tuviste la oportunidad de tocar el montículo saliste volando por el conjunto de explosiones que se formaron.",
+        "next": "PAHA-26"
+    },
+    {
+        "id": "PAHA-26",
+        "name": "Narrador",
+        "dialogue": "Si tuvieras un poco menos de suerte no hubieras sobrevivido, al menos el robot fue lo suficientemente rápido para atraparte.",
+        "next": "PAHA-30"
+    },
+    {
+        "id": "PAHA-27",
+        "name": "Narrador",
+        "dialogue": "Puede que sea paranoia pero decidiste mejor intentar lanzar uno de los gadgets que habías estado almacenando, apenas este se acercó hacia el montículo un grupo de salmónidos explosivos lo rodeó y explotaron en conjunto, dejando el espacio que aparentaba estar vacío ahora estar completamente y verdaderamente vacío.",
+        "next": "PAHA-28"
+    },
+    {
+        "id": "PAHA-28",
+        "name": "*nombreJugador*",
+        "dialogue": "Wow... Bueno, al menos ya podemos acceder a ese montículo.",
+        "next": "PAHA-29"
+    },
+    {
+        "id": "PAHA-29",
+        "name": "Narrador",
+        "dialogue": "El taladro fácilmente se hizo cargo de esa piedra, almacenando dentro de sí los trozos de espiralita que iban saliendo. Con este ya pueden retornar al montículo gigante que vieron originalmente.",
+        "next": "PAHA-30"
+    },
+    {
+        "id": "PAHA-30",
+        "name": "Narrador",
+        "dialogue": "Al retornar al montículo revisaron el tanque del taladro y...",
+        "choice": [
+            {
+                "id": "PAHA-30-SUCCESS",
+                "dialogue":"Continuar...",
+                "next":"PAHA-SUCCESS-1",
+                "puntuacionMinima": "2"
+            },
+            {
+                "id": "PAHA-30-FAIL",
+                "dialogue":"Continuar...",
+                "next":"PAHA-FAIL-1"
+            }
+        ]
+    },
+    {
+        "id": "PAHA-SUCCESS-1",
+        "name": "Narrador",
+        "dialogue": "Por un milagro lograron obtener la cantidad de huevos necesarios para potenciar al taladro, el robot saltó hacia la cima del montículo y lo empezó a taladrar hasta que se rompió completamente, todos estos trozos de espiralita vendrán bien.",
+        "next": "PAHA-SUCCESS-2"
+    },
+    {
+        "id": "PAHA-SUCCESS-2",
+        "name": "Narrador",
+        "dialogue": "Con este nuevo excito regresaron finalmente a la base.",
+        "next": "TREN-1"
+    },
+    {
+        "id": "PAHA-FAIL-1",
+        "name": "Narrador",
+        "dialogue": "Lamentablemente no pudieron recolectar la cantidad suficiente de huevos, cuando intentaron activar el taladro no fue lo suficiente fuerte para poder quebrar el montículo.",
+        "next": "PAHA-FAIL-2"
+    },
+    {
+        "id": "PAHA-FAIL-2",
+        "name": "Narrador",
+        "dialogue": "Derrotados y sin mucha energía con la que pudieran intentar coleccionar más huevos decidieron mejor retornar a la base.",
+        "next": "TREN-1"
+    },
+    {
+        "id": "TREN-1",
+        "name": "Narrador",
+        "dialogue": "De regreso en la base le contaste a el Clan Surimi sobre tus aventuras en estos lugares y...",
+        "choice": [
+            {
+                "id": "TREN-1-FAIL",
+                "dialogue":"Continuar...",
+                "next":"TREN-EARLYEND-1",
+                "requirement": ["TEMP-21-FAIL","PAHA-30-FAIL"]
+            },
+            {
+                "id": "TREN-1-NORMAL-1",
+                "dialogue":"Continuar...",
+                "next":"TREN-2",
+                "requirement": ["TEMP-21-SUCCESS","PAHA-30-FAIL"]
+            },
+            {
+                "id": "TREN-1-NORMAL-2",
+                "dialogue":"Continuar...",
+                "next":"TREN-2",
+                "requirement": ["TEMP-21-FAIL","PAHA-30-SUCCESS"]
+            },
+            {
+                "id": "TREN-1-SUCCESS",
+                "dialogue":"Continuar...",
+                "next":"TREN-2-SUCCESS",
+                "requirement": ["TEMP-21-SUCCESS","PAHA-30-SUCCESS"]
+            }
+        ]
+    },
+    {
+        "id": "TREN-EARLYEND-1",
+        "name": "Narrador",
+        "dialogue": "Los integrantes del Clan Surimi te miran con un rostro casi indescriptible, retornando para hablar algo entre ellos y regresando para verte otra vez. Esto no puede ser buena señal.",
+        "next": "TREN-EARLYEND-2"
+    },
+    {
+        "id": "TREN-EARLYEND-2",
+        "name": "Megan",
+        "dialogue": "Mira, *nombreJugador*, tenemos que hablar.",
+        "next": "TREN-EARLYEND-3"
+    },
+    {
+        "id": "TREN-EARLYEND-3",
+        "name": "Narrador",
+        "dialogue": "Tu y Megan caminan hacia el área de documentación dentro de la nave. Cuando porfín llegan Megan suspira volteando a ver al mar en vez de a tí.",
+        "next": "TREN-EARLYEND-4"
+    },
+    {
+        "id": "TREN-EARLYEND-4",
+        "name": "Megan",
+        "dialogue": "Hemos estado hablando de tu rendimiento en estas últimas misiones y consideramos que sería mejor que te quedaras aquí, aunque sea por un tiempo.",
+        "next": "TREN-EARLYEND-5"
+    },
+    {
+        "id": "TREN-EARLYEND-5",
+        "name": "Narrador",
+        "dialogue": "Intentaste protestar pero tus palabras cayeron en oidos sordos, el Clan Surimi ya ha tomado su decisión y ya en este punto no va a ser posible que la cambies, si simplemente las cosas hubieran ido distintas talves no estarías atascado aquí trabajando en el papeleo.",
+        "next": "TREN-EARLYEND-6"
+    },
+    {
+        "id": "TREN-EARLYEND-6",
+        "name": "*nombreJugador*",
+        "dialogue": "¿Así termina mi aventura? ¿Haciendo papeleo? Que aburrido...",
+        "next": "Yes"
+    },
+    {
+        "id": "TREN-2-SUCCESS",
+        "name": "Narrador",
+        "dialogue": "El Clan Surimi se encontraba casi extasiados por la cantidad de tesoros que has traido en tus últimas dos misiones.",
+        "next": "TREN-2-SUCCESS-1"
+    },
+    {
+        "id": "TREN-2-SUCCESS-1",
+        "name": "Angie",
+        "dialogue": "¡Ese es mi *nombreJugador* sabía que podías hacerlo!",
+        "next": "TREN-2-SUCCESS-2"
+    },
+    {
+        "id": "TREN-2-SUCCESS-2",
+        "name": "Narrador",
+        "dialogue": "Angie empezó a ligeramente golpear uno de tus brazos de la emoción, aún te dolía un poco el hombro pero no lo suficiente para que te pudiera molestar",
+        "next": "TREN-2-SUCCESS-3"
+    },
+    {
+        "id": "TREN-2-SUCCESS-3",
+        "name": "Rayan",
+        "dialogue": "¡Ay! (¡Sabía que podías hacerlo, *nombreJugador*!",
+        "next": "TREN-2-SUCCESS-4"
+    },
+    {
+        "id": "TREN-2-SUCCESS-4",
+        "name": "Narrador",
+        "dialogue": "Rayan levantó a tí y a Angie en un gran abrazo agarrandote por completa sorpresa, ¿en verdad lo habías hecho tán bien últimamente para merecer esto?",
+        "next": "TREN-2-SUCCESS-4-A"
+    },
+    {
+        "id": "TREN-2-SUCCESS-4-A",
+        "name": "*nombreJugador*",
+        "dialogue": "Gracias, solo creo que-",
+        "next": "TREN-2-SUCCESS-5"
+    },
+    {
+        "id": "TREN-2-SUCCESS-5",
+        "name": "Megan",
+        "dialogue": "Chicos, chicos, calmence lo están aplastando, se que *nombreJugador* le ha ido bien últimamente pero al menos dejen que respire.",
+        "next": "TREN-2-SUCCESS-6"
+    },
+    {
+        "id": "TREN-2-SUCCESS-6",
+        "name": "Narrador",
+        "dialogue": "Rayan apenado los soltó a ambos, permitiendote estirarte brevemente, Angie inmediatamente se puso a analizar la gema que trajiste mientras que Megan se puso a analizar la calidad de la espiralita que conseguiste. ¿Sabes? Se siente bien que te aprecien de esta forma de vez en cuando.",
+        "next": "TREN-2"
+    },
+    {
+        "id": "TREN-2",
+        "name": "Narrador",
+        "dialogue": "Hubo un momento de calma después de tu retorno, aunque lamentablemente no fue muy duradero.",
+        "next": "TREN-3"
+    },
+    {
+        "id": "TREN-3",
+        "name": "Narrador",
+        "dialogue": "Un gran rugido retumbó por los oidos de todos quienes se encontraban en el barco. Al observar de donde provenía observaron como un volcán en una isla cercana empezó a humear. El robot a su vez empezó a pitar repetidamente y al revisarlo observaron que la señal provenía del mismo lugar que el humo.",
+        "next": "TREN-4"
+    },
+    {
+        "id": "TREN-4",
+        "name": "Angie",
+        "dialogue": "¡Genial, nuevo tesoro a la vista!",
+        "next": "TREN-5"
+    },
+    {
+        "id": "TREN-5",
+        "name": "Narrador",
+        "dialogue": "Al menos alguien de ustedes se encontraba emocionado. Angie empezó a hacerse camino hacia el robot, sentandose sobre la compuerta de entrada, espectante.",
+        "next": "TREN-6"
+    },
+    {
+        "id": "TREN-6",
+        "name": "Angie",
+        "dialogue": "¡Y esta vez es mi turno!",
+        "next": "TREN-7"
+    },
+    {
+        "id": "TREN-7",
+        "name": "Megan",
+        "dialogue": "Oye, ¿Cuándo estuvimos de acuerdo con esto?",
+        "next": "TREN-8"
+    },
+    {
+        "id": "TREN-8",
+        "name": "Angie",
+        "dialogue": "La última vez que tuvimos una señal tán fuerte como ésta tú decidiste ir de una, ¡Entonces ésta vez es mi turno!",
+        "next": "TREN-9"
+    },
+    {
+        "id": "TREN-9",
+        "name": "Narrador",
+        "dialogue": "Angie de un salto abrió la compuerta del robot, aterrizando en la parte del conductor lista para la aventura. Megan por su parte solo suspiró, tenía razón hasta cierto punto.",
+        "next": "TREN-10"
+    },
+    {
+        "id": "TREN-10",
+        "name": "Rayan",
+        "dialogue": "Ay (Bueno, al menos tengo la escusa perfecta para relajarme un poco.)",
+        "next": "TREN-11"
+    },
+    {
+        "id": "TREN-11",
+        "name": "Angie",
+        "dialogue": "Vamos *nombreJugador*, ¡tenemos que obtener ese tesoro!",
+        "next": "TREN-12"
+    },
+    {
+        "id": "TREN-12",
+        "name": "Narrador",
+        "dialogue": "Tu y Angie se montaron a la grúa, dirigiéndose a la dirección del rugido.",
+        "next": "TREN-13"
+    },
+    {
+        "id": "TREN-13",
+        "name": "Narrador",
+        "dialogue": "Al adentrarse a lo más profundo del volcán el calor era casi sofocante, era sorprendente que aún tú y Angie fueran capaces de mantenerse en pie. Al analizar el lugar por fin lo vieron, el lugar de donde provenía el sonido.",
+        "next": "TREN-14"
+    },
+    {
+        "id": "TREN-14",
+        "name": "???",
+        "dialogue": "¡¡¡WAUGH!!!",
+        "next": "TREN-15"
+    },
+    {
+        "id": "TREN-15",
+        "name": "Narrador",
+        "dialogue": "Un enorme salmónido salió de las fauces de unos grandes hornos que se encontraban en los costados, antes de que pudieras disparar volvió a ocultarse dentro de ellos pero-",
+        "next": "TREN-16"
+    },
+    {
+        "id": "TREN-16",
+        "name": "Angie",
+        "dialogue": "¡*nombreJugador*, apártate!",
+        "choice": [
+            {
+                "id": "TREN-16-1",
+                "dialogue": "Hacerle caso a Angie",
+                "next": "TREN-18"
+            },
+            {
+                "id": "TREN-16-2",
+                "dialogue": "'¿Eh?'",
+                "next": "TREN-17"
+            }
+        ]
+    },
+    {
+        "id": "TREN-17",
+        "name": "Narrador",
+        "dialogue": "En tu momento de confusión el salmónido aprovechó y te arroyó completamente, dejándote indudablemente fuera de combate.",
+        "next": "Yes"
+    },
+    {
+        "id": "TREN-18",
+        "name": "Narrador",
+        "dialogue": "Si no hubieras hecho caso a Angie ya hubieras terminado aplastado por el salmónido, su cuerpo arrastrándose rápidamente a travéz de la arena hasta pararse en una de las esquinas, las compuertas a su costado abriéndose.",
+        "next": "TREN-19"
+    },
+    {
+        "id": "TREN-19",
+        "name": "*nombreJugador*",
+        "dialogue": "¡Tenemos que derrotarlo! Creo que tengo un plan.",
+        "next": "TREN-20"
+    },
+    {
+        "id": "TREN-20",
+        "name": "Narrador",
+        "dialogue": "Empezaste a correr hacia...",
+        "choice": [
+            {
+                "id": "TREN-20-1",
+                "dialogue": "La cabeza del salmónido",
+                "next": "TREN-21"
+            },
+            {
+                "id": "TREN-20-2",
+                "dialogue": "Una de las compuertas del salmónido",
+                "next": "TREN-25"
+            }
+        ]
+    },
+    {
+        "id": "TREN-21",
+        "name": "Narrador",
+        "dialogue": "La cabeza del salmónido, lamentablemente al momento de intentar acercarte una de las compuertas lanzó un misil que hizo imposible que la alcanzaras.",
+        "next": "TREN-22"
+    },
+    {
+        "id": "TREN-22",
+        "name": "*nombreJugador*",
+        "dialogue": "¡AGH!",
+        "next": "TREN-23"
+    },
+    {
+        "id": "TREN-23",
+        "name": "Angie",
+        "dialogue": "¡*nombreJugador*!",
+        "next": "TREN-24"
+    },
+    {
+        "id": "TREN-24",
+        "name": "Narrador",
+        "dialogue": "Por suerte, Angie logró atraparte en el momento justo, usando el propolsor del robot, dejó que te agarraras de la compuerta antes de que ella regresara dentro del robot para aterrizar.",
+        "next": "TREN-28"
+    },
+    {
+        "id": "TREN-25",
+        "name": "Narrador",
+        "dialogue": "Al acercarte a la compuerta decides...",
+        "choice": [
+            {
+                "id": "TREN-25-1",
+                "dialogue": "Disparar directamente a la compuerta.",
+                "next": "TREN-26"
+            },
+            {
+                "id": "TREN-25-2",
+                "dialogue": "Atacar con tu hacha.",
+                "next": "TREN-27"
+            }
+        ]
+    },
+    {
+        "id": "TREN-26",
+        "name": "Narrador",
+        "dialogue": "No fué lo más efectivo pero al menos pudiste debilitar al salmónido aunque fuera un poco.",
+        "next": "TREN-28"
+    },
+    {
+        "id": "TREN-27",
+        "name": "Narrador",
+        "dialogue": "Con un golpe certero de tu hacha el salmónido rugió, parece que fue bastante efectivo.",
+        "next": "TREN-28"
+    },
+    {
+        "id": "TREN-28",
+        "name": "Narrador",
+        "dialogue": "El salmónido empezó a moverse nuevamente, esta vez rodiando la plataforma en la que te encontrabas de pie. Vas a...",
+        "choice": [
+            {
+                "id": "TREN-28-1",
+                "dialogue": "Seguirlo.",
+                "next": "TREN-29"
+            },
+            {
+                "id": "TREN-28-2",
+                "dialogue": "Reagruparte con Angie.",
+                "next": "TREN-31"
+            }
+        ]
+    },
+    {
+        "id": "TREN-29",
+        "name": "Narrador",
+        "dialogue": "No hay tiempo que perder, si quieren obtener ese tesoro tienen que derrotar a ese salmónido y tienen que hacerlo rápido, con tu lanzatintas en mano activaste otro de tus artilugios, una anillo de tinta que se mueve contigo protegiéndote de la mayoría de ataques entrantes.",
+        "next": "TREN-30"
+    },
+    {
+        "id": "TREN-30",
+        "name": "Angie",
+        "dialogue": "¡*nombreJugador*, ey, ten cuidado!",
+        "next": "TREN-35"
+    },
+    {
+        "id": "TREN-31",
+        "name": "Narrador",
+        "dialogue": "Decidiste hablarle al robot para que se hacercara hacia tí, intentando conversar rápidamente con Angie.",
+        "next": "TREN-32"
+    },
+    {
+        "id": "TREN-32",
+        "name": "*nombreJugador*",
+        "dialogue": "¿Te encuentras bien?",
+        "next": "TREN-33"
+    },
+    {
+        "id": "TREN-33",
+        "name": "Angie",
+        "dialogue": "Por supuesto, ¿y tú?",
+        "next": "TREN-34"
+    },
+    {
+        "id": "TREN-34",
+        "name": "Narrador",
+        "dialogue": "Asentiste con la cabeza, y después de agarrar un poco de aliento corriste junto con Angie para encargarte del salmónido de una vez por todas.",
+        "next": "TREN-35"
+    },
+    {
+        "id": "TREN-35",
+        "name": "Narrador",
+        "dialogue": "Saltaste con el objetivo de atacar la cabeza del salmónido y...",
+        "choice": [
+            {
+                "id": "TREN-28-1",
+                "dialogue": "Utilizar todos los artilugios de tu arcenal.",
+                "next": "TREN-SUCCESS-SOLO-1",
+                "requirement": ["TREN-25-2"]
+            },
+            {
+                "id": "TREN-28-2",
+                "dialogue": "Atacar con las anguilas de Angie.",
+                "next": "TREN-SUCCESS-TEAM-1",
+                "requirement": ["TREN-28-2"]
+            },
+            {
+                "id": "TREN-28-2",
+                "dialogue": "Atacar con todas tus fuerzas.",
+                "next": "TREN-FAIL-A1",
+                "requirement": ["TREN-25-1"]
+            },
+            {
+                "id": "TREN-28-2",
+                "dialogue": "Rendirte.",
+                "next": "TREN-FAIL-B1",
+                "requirement": ["TREN-20-1","TREN-28-1"]
+            }
+        ]
+    },
+    {
+        "id": "TREN-FAIL-A1",
+        "name": "*nombreJugador*",
+        "dialogue": "¡TOMA!... ¿Esto?",
+        "next": "TREN-FAIL-A2"
+    },
+    {
+        "id": "TREN-FAIL-A2",
+        "name": "Narrador",
+        "dialogue": "Aunque diste tu mejor esfuerzo no fué lo suficiente para derrotar al salmónido, fácilmente este te derrotó, pero al menos diste lo mejor de tí, ¿verdad?",
+        "next": "Yes"
+    },
+    {
+        "id": "TREN-FAIL-B1",
+        "name": "*nombreJugador*",
+        "dialogue": "Esto es inútil...",
+        "next": "TREN-FAIL-B2"
+    },
+    {
+        "id": "TREN-FAIL-B2",
+        "name": "Narrador",
+        "dialogue": "Después de fracasar y fracasar en intentar debilitar al salmónido sin éxito llegaste a sentir que sería mejor dejarlo de intentar, dejando mejor que el salmónido te lleve.",
+        "next": "Yes"
+    },
+    {
+        "id": "TREN-SUCCESS-SOLO-1",
+        "name": "*nombreJugador*",
+        "dialogue": "¡AHHHHHHHHHHHHHHHH!",
+        "next": "TREN-SUCCESS-SOLO-2"
+    },
+    {
+        "id": "TREN-SUCCESS-SOLO-2",
+        "name": "Narrador",
+        "dialogue": "Usando el sin fin de astilugios a tu alrededor pudiste, aunque muy apenas, derrotar al salmónido que se encontraba asechando este lugar, aterrizaste con el mayor cuidado que tuviste pero ey, ¡lo lograste!",
+        "next": "TREN-SUCCESS-3"
+    },
+    {
+        "id": "TREN-SUCCESS-TEAM-1",
+        "name": "Angie",
+        "dialogue": "¡Tengan cuidado que aquí viene la lluvia!",
+        "next": "TREN-SUCCESS-TEAM-2"
+    },
+    {
+        "id": "TREN-SUCCESS-TEAM-2",
+        "name": "Narrador",
+        "dialogue": "Con la lluvia de anguilas de Angie y algunos de tus artilugios fueron capaces de darle fin al salmónido que se encontraba asechando este lugar, con ayuda del robot ambos aterrizaron sin más problemas.",
+        "next": "TREN-SUCCESS-3"
+    },
+    {
+        "id": "TREN-SUCCESS-3",
+        "name": "Narrador",
+        "dialogue": "Al igual que la vez pasada, algo que pareciera ser una balanza apareció en el centro de la plataforma, tú fuiste el primero en acercarte a ella.",
+        "next": "TREN-SUCCESS-4"
+    },
+    {
+        "id": "TREN-SUCCESS-4",
+        "name": "Narrador",
+        "dialogue": "Mientras la estabas analizando cuidadosamente Angie, ya fuera del robot, corrió hacia tu dirección, dandote una fuerte palmada en el hombro, agarrándote por sorpresa.",
+        "next": "TREN-SUCCESS-5"
+    },
+    {
+        "id": "TREN-SUCCESS-5",
+        "name": "Angie",
+        "dialogue": "¡Bien hecho, *nombreJugador*! ¡Hacemos un gran equipo!",
+        "next": "TREN-SUCCESS-6"
+    },
+    {
+        "id": "TREN-SUCCESS-6",
+        "name": "Narrador",
+        "dialogue": "No pudiste evitar soltar una pequeña sonrisa al ver el entusiasmo de Angie mientras observaba cada detalle del tesoro.",
+        "next": "TREN-SUCCESS-7"
+    },
+    {
+        "id": "TREN-SUCCESS-7",
+        "name": "Angie",
+        "dialogue": "¿No es igual al que ya habíamos encontrado? ¿Cómo funcionará?",
+        "next": "TREN-SUCCESS-8"
+    },
+    {
+        "id": "TREN-SUCCESS-8",
+        "name": "Narrador",
+        "dialogue": "Casi por arte de magia en el momento que Angie hizo esa pregunta un mecanísmo en el centro se activó, agarrandote a tí y a Angie por sorpresa, eso que ella ya estaba lista para darle un buen golpe.",
+        "next": "TREN-SUCCESS-9"
+    },
+    {
+        "id": "TREN-SUCCESS-9",
+        "name": "Narrador",
+        "dialogue": "El robot, a su vez, se prendió nuevamente tocando música como lo había hecho con Megan, Angie volteó a verlo con una sonrisa desafiante.",
+        "next": "TREN-SUCCESS-10"
+    },
+    {
+        "id": "TREN-SUCCESS-10",
+        "name": "Angie",
+        "dialogue": "¿Eh...? ¿Quiere que yo también cante? ¡No tiene que pedirlo dos veces!",
+        "next": "TREN-SUCCESS-11"
+    },
+    {
+        "id": "TREN-SUCCESS-11",
+        "name": "Narrador",
+        "dialogue": "La música era igual de animada que Angie, su forma de bailar y cantar quedando perfecto con lo cálido del volcán, mientras cantaba la luz que provenía de la balanza se hizo más y más potente, moviendose al son de la voz de Angie.",
+        "next": "TREN-SUCCESS-12"
+    },
+    {
+        "id": "TREN-SUCCESS-12",
+        "name": "Narrador",
+        "dialogue": "Cuando terminó se ilustró un nuevo mapa en forma de constelación en la parte superior, mostrando una nueva parte del mapa para encontrar el tesoro que tanto anciaban, con esta nueva información consideraron que era suficiente para que tú y Angie regresaran a la base.",
+        "next": "TREN-SUCCESS-13"
+    },
+    {
+        "id": "TREN-SUCCESS-13",
+        "name": "Narrador",
+        "dialogue": "Y aunque aún queda más aventuras por realizar aquí se tendrá que acabar la historia de hoy, si quieren saber más pueden ver cómo es el verdadero juego de Splatoon Raiders, pero por el momento hasta la próxima.",
+        "next": "Yes"
+    }
 ]

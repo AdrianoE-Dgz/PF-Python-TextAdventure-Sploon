@@ -15,7 +15,7 @@ current_dial: Dialogue | None = None
 #Objeto para guardar la memoria
 memoria = Memoria()
 #Opciones correctas para los puntos
-opcionesPuntos = [ "RINT-5-1", "RINT-6-1", "RINT-7-2", "RINT-8-1", "RINT-9-2", "RINT-M-1", "RINT-A-2", "RINT-R-1", "RINT-10-1", "RINT-11-1" ]
+opcionesPuntos = [ "RINT-5-1", "RINT-6-1", "RINT-7-2", "RINT-8-1", "RINT-9-2", "RINT-M-1", "RINT-A-2", "RINT-R-1", "RINT-10-1", "RINT-11-1", "PAHA-7-1", "PAHA-12-1", "PAHA-18-1", "PAHA-24-2" ]
 t_width: int = 0
 t_height: int = 0
 
@@ -44,6 +44,9 @@ def set_character_attr(stdscr: window) -> None:
             pair_color = 7
         case _:
             pair_color = 1
+
+    if hablador.find("ónido") != '-1':
+        pair_color = 8
     
     attributes['talking'] = curses.color_pair(pair_color)
 
@@ -191,8 +194,11 @@ def choice_dialogue(stdscr: window) -> str | None:
                 if opcion_seleccionada.id in opcionesPuntos:
                     memoria.aumentarPuntuacion()
 
-                if current_dial.id.endswith("-CHOICE"):
+                if current_dial.id.endswith("ROBOT-CHOICE"):
                     memoria.set_robot(opcion_seleccionada.text)
+
+                if current_dial.id == "PAHA-6":
+                    memoria.reiniciar_puntuacion()
 
                 return opcion_seleccionada.next
             #Si no se selecciona una disponible, no pasa nada
@@ -286,6 +292,7 @@ def main(stdscr: window):
     curses.init_pair(5, curses.COLOR_BLACK, curses.COLOR_BLUE)
     curses.init_pair(6, curses.COLOR_BLACK, curses.COLOR_CYAN)
     curses.init_pair(7, curses.COLOR_BLACK, curses.COLOR_GREEN)
+    curses.init_pair(8, curses.COLOR_BLACK, curses.COLOR_RED)
 
     memoria.set_nombre(pantalla_inicio(stdscr))
     

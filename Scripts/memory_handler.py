@@ -31,6 +31,9 @@ class Memoria:
     def aumentarPuntuacion(self):
         self.puntuacionVuelo = self.puntuacionVuelo + 1
 
+    def reiniciar_puntuacion(self):
+        self.puntuacionVuelo = 0
+
     #Getter lista de decisiones
     def get_decisiones(self):
         return self.decisiones
